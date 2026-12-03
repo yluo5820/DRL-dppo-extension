@@ -1,0 +1,33 @@
+.venv*/
+.cache/
+.conda-dppo/
+.codegraph/
+__pycache__/
+*.pyc
+data/
+log/
+logs/
+runs/
+slurm-*.out
+.DS_Store
+
+# Fetch the pinned upstream separately; keep its own Git history intact.
+/external/
+/artifacts/
+/environment/resolved/
+
+# Local operations and raw evidence; publish the compact analysis below.
+/docs/CLUSTER.md
+/checks/results/*
+!/checks/results/controlled-analysis/
+!/checks/results/frozen-summary/
+!/checks/results/README.md
+
+# Checkpoints, archives, and credentials are not source artifacts.
+*.pt
+*.pth
+*.tar.gz
+.env
+.env.*
+*.pem
+*.key

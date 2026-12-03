@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/irom-princeton/dppo",
+  "path": "external/dppo",
+  "commit": "cc7234ad7ff39a8f32de3af903606723a16f0648",
+  "commit_date": "2025-02-04T11:51:47-05:00",
+  "package_version": "0.8.0",
+  "license": "MIT",
+  "paper": "https://arxiv.org/abs/2409.00588v3",
+  "review_date": "2026-12-01",
+  "local_modifications_at_setup": false,
+  "local_index": "external/dppo/.codegraph (untracked; user-authorized)",
+  "note": "Pinned public code release, not asserted to be the exact revision used for every paper figure."
+}

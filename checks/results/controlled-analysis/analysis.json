@@ -1,0 +1,425 @@
+{
+  "scope": "One training seed per arm, descriptive comparison. Episode intervals do not measure training-seed uncertainty.",
+  "controlled_configs_match_except_noise_and_paths": true,
+  "common_heldout_evaluation_config_checked": true,
+  "arms": {
+    "baseline": {
+      "training_seed": 0,
+      "final_training_steps": 8100000,
+      "curve": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 90.83680534362793,
+          "eval_success_rate": 0.67,
+          "eval_episode_reward": 76.58,
+          "eval_best_reward": 0.67
+        },
+        {
+          "itr": 10,
+          "step": 540000,
+          "time": 88.66947817802429,
+          "eval_success_rate": 0.865,
+          "eval_episode_reward": 135.025,
+          "eval_best_reward": 0.865
+        },
+        {
+          "itr": 20,
+          "step": 1080000,
+          "time": 88.26854801177979,
+          "eval_success_rate": 0.925,
+          "eval_episode_reward": 155.47,
+          "eval_best_reward": 0.925
+        },
+        {
+          "itr": 30,
+          "step": 1620000,
+          "time": 88.69246101379395,
+          "eval_success_rate": 0.98,
+          "eval_episode_reward": 168.34,
+          "eval_best_reward": 0.98
+        }
+      ],
+      "normalized_success_auc_to_1_62m": 0.8716666666666667,
+      "mean_training_episode_return_to_1_62m": 119.61259259259259,
+      "heldout_evaluation": {
+        "num_episode": 200,
+        "eval_success_rate": 0.985,
+        "eval_episode_reward": 205.39,
+        "eval_best_reward": 0.985,
+        "time": 87.85224461555481,
+        "successful_episodes": 197,
+        "success_wilson_95": [
+          0.9568342712073097,
+          0.9948857622067417
+        ]
+      }
+    },
+    "iid": {
+      "training_seed": 0,
+      "final_training_steps": 1620000,
+      "curve": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 114.53255462646484,
+          "eval_success_rate": 0.67,
+          "eval_episode_reward": 76.58,
+          "eval_best_reward": 0.67
+        },
+        {
+          "itr": 10,
+          "step": 540000,
+          "time": 92.72341179847717,
+          "eval_success_rate": 0.885,
+          "eval_episode_reward": 139.215,
+          "eval_best_reward": 0.885
+        },
+        {
+          "itr": 20,
+          "step": 1080000,
+          "time": 90.19729161262512,
+          "eval_success_rate": 0.935,
+          "eval_episode_reward": 157.345,
+          "eval_best_reward": 0.93625
+        },
+        {
+          "itr": 30,
+          "step": 1620000,
+          "time": 90.8085663318634,
+          "eval_success_rate": 0.97,
+          "eval_episode_reward": 168.065,
+          "eval_best_reward": 0.97
+        }
+      ],
+      "normalized_success_auc_to_1_62m": 0.88,
+      "mean_training_episode_return_to_1_62m": 119.96944444444443,
+      "heldout_evaluation": {
+        "num_episode": 200,
+        "eval_success_rate": 0.96,
+        "eval_episode_reward": 167.295,
+        "eval_best_reward": 0.96,
+        "time": 89.73584794998169,
+        "successful_episodes": 192,
+        "success_wilson_95": [
+          0.923067931799067,
+          0.9795943679338476
+        ]
+      },
+      "kl": {
+        "scope": "Exact fixed-covariance transition KL during sampled optimization minibatches; each arm's own rollout states/covariance, not final-update or marginal action KL.",
+        "actor_update_iterations": 26,
+        "sample_weighted_mean": 0.00963126010100774,
+        "median_iteration_mean": 0.010048147045184632,
+        "maximum_iteration_mean": 0.01081457528763509,
+        "by_reverse_training_stage": [
+          0.0018187791005389335,
+          0.0020581275646383845,
+          0.002405368438510955,
+          0.0029324383601054054,
+          0.0038241761433704976,
+          0.00541573406057041,
+          0.008564886569747413,
+          0.016008460526381163,
+          0.02606646519833174,
+          0.027235026026071668
+        ],
+        "largest_three_iteration_means": [
+          {
+            "iteration": 13,
+            "mean": 0.01081457528763509
+          },
+          {
+            "iteration": 24,
+            "mean": 0.010765186021392778
+          },
+          {
+            "iteration": 9,
+            "mean": 0.010489125253659633
+          }
+        ],
+        "mean_tempered_approx_kl": 1.3199994450238031e-05,
+        "mean_clip_fraction": 0.40701276980913603,
+        "final_actor_parameter_l2_from_bc": 3.267180919647217
+      }
+    },
+    "correlated": {
+      "training_seed": 0,
+      "final_training_steps": 1620000,
+      "curve": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 115.57713174819946,
+          "eval_success_rate": 0.67,
+          "eval_episode_reward": 76.58,
+          "eval_best_reward": 0.67
+        },
+        {
+          "itr": 10,
+          "step": 540000,
+          "time": 105.13485407829285,
+          "eval_success_rate": 0.9,
+          "eval_episode_reward": 142.25,
+          "eval_best_reward": 0.9
+        },
+        {
+          "itr": 20,
+          "step": 1080000,
+          "time": 105.27247452735901,
+          "eval_success_rate": 0.965,
+          "eval_episode_reward": 165.175,
+          "eval_best_reward": 0.965
+        },
+        {
+          "itr": 30,
+          "step": 1620000,
+          "time": 105.58560132980347,
+          "eval_success_rate": 0.98,
+          "eval_episode_reward": 171.81,
+          "eval_best_reward": 0.98
+        }
+      ],
+      "normalized_success_auc_to_1_62m": 0.8966666666666666,
+      "mean_training_episode_return_to_1_62m": 117.69388888888888,
+      "heldout_evaluation": {
+        "num_episode": 200,
+        "eval_success_rate": 0.985,
+        "eval_episode_reward": 173.325,
+        "eval_best_reward": 0.985,
+        "time": 104.74945044517517,
+        "successful_episodes": 197,
+        "success_wilson_95": [
+          0.9568342712073097,
+          0.9948857622067417
+        ]
+      },
+      "kl": {
+        "scope": "Exact fixed-covariance transition KL during sampled optimization minibatches; each arm's own rollout states/covariance, not final-update or marginal action KL.",
+        "actor_update_iterations": 26,
+        "sample_weighted_mean": 0.012894630500646811,
+        "median_iteration_mean": 0.009905261818462071,
+        "maximum_iteration_mean": 0.036580660959342495,
+        "by_reverse_training_stage": [
+          0.002107182494841608,
+          0.002406877646466232,
+          0.0029738261593676755,
+          0.0037802924266848517,
+          0.005212049880625528,
+          0.007528379992372942,
+          0.012038425693855815,
+          0.024010687603711767,
+          0.03551786523605935,
+          0.03339245964091697
+        ],
+        "largest_three_iteration_means": [
+          {
+            "iteration": 25,
+            "mean": 0.036580660959342495
+          },
+          {
+            "iteration": 8,
+            "mean": 0.03414707569157782
+          },
+          {
+            "iteration": 22,
+            "mean": 0.026389069837244847
+          }
+        ],
+        "mean_tempered_approx_kl": 5.157411459759505e-05,
+        "mean_clip_fraction": 0.4051081526737947,
+        "final_actor_parameter_l2_from_bc": 3.2615227699279785
+      }
+    },
+    "permuted": {
+      "training_seed": 0,
+      "final_training_steps": 1620000,
+      "curve": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 105.10759115219116,
+          "eval_success_rate": 0.67,
+          "eval_episode_reward": 76.58,
+          "eval_best_reward": 0.67
+        },
+        {
+          "itr": 10,
+          "step": 540000,
+          "time": 88.70060896873474,
+          "eval_success_rate": 0.865,
+          "eval_episode_reward": 134.5,
+          "eval_best_reward": 0.865
+        },
+        {
+          "itr": 20,
+          "step": 1080000,
+          "time": 91.13259267807007,
+          "eval_success_rate": 0.93,
+          "eval_episode_reward": 153.87,
+          "eval_best_reward": 0.93
+        },
+        {
+          "itr": 30,
+          "step": 1620000,
+          "time": 92.32719373703003,
+          "eval_success_rate": 0.98,
+          "eval_episode_reward": 171.175,
+          "eval_best_reward": 0.98
+        }
+      ],
+      "normalized_success_auc_to_1_62m": 0.8733333333333333,
+      "mean_training_episode_return_to_1_62m": 114.24796296296296,
+      "heldout_evaluation": {
+        "num_episode": 200,
+        "eval_success_rate": 0.98,
+        "eval_episode_reward": 173.49,
+        "eval_best_reward": 0.98,
+        "time": 89.55094504356384,
+        "successful_episodes": 196,
+        "success_wilson_95": [
+          0.9497129130941735,
+          0.9921955735836505
+        ]
+      },
+      "kl": {
+        "scope": "Exact fixed-covariance transition KL during sampled optimization minibatches; each arm's own rollout states/covariance, not final-update or marginal action KL.",
+        "actor_update_iterations": 26,
+        "sample_weighted_mean": 0.010194994390479441,
+        "median_iteration_mean": 0.009883668490122025,
+        "maximum_iteration_mean": 0.01595076760692289,
+        "by_reverse_training_stage": [
+          0.0018742083797707912,
+          0.0021686108893679465,
+          0.0025663934860667634,
+          0.003080626222096421,
+          0.004018228801011872,
+          0.005886845907486335,
+          0.009181705758717178,
+          0.017020937579611265,
+          0.02828670207781352,
+          0.02788217431829967
+        ],
+        "largest_three_iteration_means": [
+          {
+            "iteration": 12,
+            "mean": 0.01595076760692289
+          },
+          {
+            "iteration": 27,
+            "mean": 0.013831723695993812
+          },
+          {
+            "iteration": 15,
+            "mean": 0.012846399414525755
+          }
+        ],
+        "mean_tempered_approx_kl": 1.6608121348746445e-05,
+        "mean_clip_fraction": 0.4081085885946567,
+        "final_actor_parameter_l2_from_bc": 3.3451569080352783
+      }
+    },
+    "scaled": {
+      "training_seed": 0,
+      "final_training_steps": 1620000,
+      "curve": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 125.6358950138092,
+          "eval_success_rate": 0.67,
+          "eval_episode_reward": 76.58,
+          "eval_best_reward": 0.67
+        },
+        {
+          "itr": 10,
+          "step": 540000,
+          "time": 105.72798752784729,
+          "eval_success_rate": 0.92,
+          "eval_episode_reward": 145.715,
+          "eval_best_reward": 0.92
+        },
+        {
+          "itr": 20,
+          "step": 1080000,
+          "time": 105.30676984786987,
+          "eval_success_rate": 0.95,
+          "eval_episode_reward": 160.32,
+          "eval_best_reward": 0.95
+        },
+        {
+          "itr": 30,
+          "step": 1620000,
+          "time": 105.09953022003174,
+          "eval_success_rate": 0.97,
+          "eval_episode_reward": 166.91,
+          "eval_best_reward": 0.97
+        }
+      ],
+      "normalized_success_auc_to_1_62m": 0.8966666666666666,
+      "mean_training_episode_return_to_1_62m": 116.89703703703705,
+      "heldout_evaluation": {
+        "num_episode": 200,
+        "eval_success_rate": 0.985,
+        "eval_episode_reward": 170.43,
+        "eval_best_reward": 0.985,
+        "time": 105.17250752449036,
+        "successful_episodes": 197,
+        "success_wilson_95": [
+          0.9568342712073097,
+          0.9948857622067417
+        ]
+      },
+      "kl": {
+        "scope": "Exact fixed-covariance transition KL during sampled optimization minibatches; each arm's own rollout states/covariance, not final-update or marginal action KL.",
+        "actor_update_iterations": 26,
+        "sample_weighted_mean": 0.010753051415001515,
+        "median_iteration_mean": 0.009202903087727463,
+        "maximum_iteration_mean": 0.03817042794216783,
+        "by_reverse_training_stage": [
+          0.0018879252985436088,
+          0.002205274898318345,
+          0.0026337793764212897,
+          0.003369110903585194,
+          0.0043134731760791105,
+          0.00632102733942409,
+          0.010338556602502652,
+          0.018698000562701506,
+          0.02905666182963209,
+          0.028725535916235438
+        ],
+        "largest_three_iteration_means": [
+          {
+            "iteration": 13,
+            "mean": 0.03817042794216783
+          },
+          {
+            "iteration": 11,
+            "mean": 0.020169150056180564
+          },
+          {
+            "iteration": 14,
+            "mean": 0.011143897681854238
+          }
+        ],
+        "mean_tempered_approx_kl": 2.7169709727996422e-05,
+        "mean_clip_fraction": 0.39615264305701625,
+        "final_actor_parameter_l2_from_bc": 3.4170193672180176
+      }
+    }
+  },
+  "baseline_exact_kl_available": false,
+  "baseline_iteration_30_checkpoint_available": false,
+  "correlated_vs_scaled": {
+    "normalized_auc_difference": 0.0,
+    "mean_exact_kl_ratio": 1.1991601270182333,
+    "median_iteration_kl_ratio": 1.0763192575255127
+  },
+  "limitations": [
+    "Four on-training-stream evaluation points; connecting lines and trapezoidal AUC do not recover unobserved behavior.",
+    "Independent training replications are absent; do not bootstrap iterations or minibatches as seeds.",
+    "Only aggregate final evaluation metrics were saved; paired episode differences and failure identities cannot be recovered.",
+    "Full baseline final evaluation used five times the pilot's training budget.",
+    "KL distributions depend on each arm's visited states and covariance; differences do not prove optimization drift caused performance differences."
+  ]
+}

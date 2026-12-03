@@ -1,0 +1,20 @@
+[
+  {
+    "source_run": "frozen-cpu-v8",
+    "source_file": "summary.json",
+    "source_sha256": "7eb4e51adc8519afba97319041dd03497752040835d8e8ffe9b75fa185365190",
+    "export_file": "frozen-cpu-v8.json",
+    "removed_fields": [
+      "parameters.output"
+    ]
+  },
+  {
+    "source_run": "frozen-followup-v9",
+    "source_file": "summary.json",
+    "source_sha256": "27fac197a9a9eb110da5a77431801ed5d6288bc36e3665495ca6461d04c2873b",
+    "export_file": "frozen-followup-v9.json",
+    "removed_fields": [
+      "parameters.output"
+    ]
+  }
+]

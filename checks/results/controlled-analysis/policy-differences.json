@@ -1,0 +1,60 @@
+{
+  "scope": "CPU policy-output diagnostic, no environment rollout; actions in normalized coordinates.",
+  "states": 64,
+  "shared_noise_samples_per_state": 4,
+  "common_noise_seed": 62031,
+  "bank_sha256": "9ea536a7ff2f165be58c9faf58d0ae3c84fe2f9f35c3bcc9f91ecad678e8815b",
+  "evaluation_sampler": "Common original low-noise DPPO sampler; deterministic=True retains nonfinal DDPM noise.",
+  "metadata": {
+    "iid": {
+      "checkpoint_sha256": "19368e5ff9fa233c633e5037b747a48397455dd0ddd266622d32c53dc6a8106a",
+      "actor_l2_norm": 66.45553588867188
+    },
+    "correlated": {
+      "checkpoint_sha256": "1435080a639d9e6e9e6dcd233b54eff2c39258bd8970979df4cae7f2ee71f2b4",
+      "actor_l2_norm": 66.45613098144531
+    },
+    "permuted": {
+      "checkpoint_sha256": "998475b7d5fba9b5576340dc9768de045ecd607b3f9611d42f13188168f18cc3",
+      "actor_l2_norm": 66.45423889160156
+    },
+    "scaled": {
+      "checkpoint_sha256": "204d423b1eaede51e9ae283c050614a22418ce1d856a30bbef76e4954317881d",
+      "actor_l2_norm": 66.47332000732422
+    },
+    "baseline_full": {
+      "checkpoint_sha256": "5f8cd839d0fb040d7f61613f35b5587c3984e2f0f8197763a046b94c3fafd52e",
+      "actor_l2_norm": 66.95661926269531
+    }
+  },
+  "comparisons": {
+    "correlated_minus_iid": {
+      "different_actor_tensors": 12,
+      "actor_tensor_count": 12,
+      "actor_parameter_l2_distance": 3.872363328933716,
+      "common_noise_action_rms_difference": 0.05536492541432381,
+      "common_noise_action_max_absolute_difference": 1.5891900062561035
+    },
+    "correlated_minus_scaled": {
+      "different_actor_tensors": 12,
+      "actor_tensor_count": 12,
+      "actor_parameter_l2_distance": 3.933109760284424,
+      "common_noise_action_rms_difference": 0.056072819977998734,
+      "common_noise_action_max_absolute_difference": 1.6370136737823486
+    },
+    "correlated_minus_permuted": {
+      "different_actor_tensors": 12,
+      "actor_tensor_count": 12,
+      "actor_parameter_l2_distance": 3.8488967418670654,
+      "common_noise_action_rms_difference": 0.05697343498468399,
+      "common_noise_action_max_absolute_difference": 1.6278996467590332
+    },
+    "correlated_minus_baseline_full": {
+      "different_actor_tensors": 12,
+      "actor_tensor_count": 12,
+      "actor_parameter_l2_distance": 7.666921138763428,
+      "common_noise_action_rms_difference": 0.18844035267829895,
+      "common_noise_action_max_absolute_difference": 1.999994158744812
+    }
+  }
+}

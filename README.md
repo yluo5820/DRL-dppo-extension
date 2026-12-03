@@ -1,0 +1,89 @@
+# DPPO exploration study
+
+A course project reproducing [Diffusion Policy Policy Optimization](https://arxiv.org/abs/2409.00588) and testing whether temporal structure in diffusion noise makes exploration more useful for reinforcement learning.
+
+**Start with [the teammate handoff](docs/TEAM_HANDOFF.md).** It consolidates the current direction, ownership, completed findings, next experiments, and alternative directions available to a teammate. Yiran is pursuing correlated-noise exploration; PPO ratio-normalization analysis is the recommended complementary direction.
+
+## Current findings and work
+
+One full Can baseline and four controlled Can pilots have completed from the released behavior-cloning checkpoint, all with training seed 0. The full baseline reached 98.5% success after 8.1M training interactions. At the pilots' 1.62M budget, correlated noise and physically calibrated stronger iid noise have identical observed learning-curve area and final success counts, despite different learned policies. We have not established a temporal-correlation advantage.
+
+Strong correlation increased frozen physical exploration but damaged frozen success. Equal injected coordinate variance did not mean equal physical exploration strength. That motivates separating temporal ordering, noise strength, and PPO update geometry.
+
+The next batch is submitted: paired Can checkpoint audits and a five-arm Square study. Square compares original DPPO, controlled iid, correlated, permuted, and calibrated stronger iid noise at 2.16M training interactions per arm. See the [execution protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) for settings and dated job snapshots. Queued work is not a completed result.
+
+![Can learning curves and conditional KL diagnostics](checks/results/controlled-analysis/learning-and-kl.png)
+
+## Reading map
+
+| Document | Purpose |
+| --- | --- |
+| [Team handoff](docs/TEAM_HANDOFF.md) | Current plan, division of work, results, and future directions |
+| [Can learning and KL analysis](docs/CAN_PILOT_ANALYSIS.md) | Evidence behind the current conclusions |
+| [Square and audit protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) | Current experiment settings and measurements |
+| [Controlled Can protocol](docs/CONTROLLED_PILOT.md) | Completed four-arm pilot design |
+| [Research record](docs/RESEARCH_PLAN.md) | Literature review, mathematical details, and earlier decisions |
+| [Environment notes](environment/README.md) | Dependency versions, simulator setup, and evaluation conventions |
+| [Result inventory](checks/results/README.md) | Included evidence and how it relates to local raw runs |
+
+## Get the pinned source
+
+```bash
+git clone https://github.com/yluo5820/dppo-exploration-study.git
+cd dppo-exploration-study
+python3 scripts/setup_upstream.py
+```
+
+The setup script downloads official DPPO into `external/dppo` at `cc7234ad7ff39a8f32de3af903606723a16f0648`. It verifies an existing checkout without changing it. The upstream source remains separate and unmodified; [UPSTREAM.json](UPSTREAM.json) records provenance and [third-party notices](THIRD_PARTY_NOTICES.md) records attribution. The pinned public release is not asserted to be the exact revision behind every paper figure.
+
+## Local model checks
+
+The local environment is for configuration and CPU model checks, without a robot simulator. The tested Mac setup used Python 3.12.2, Torch 2.4.0, and NumPy 1.26.4.
+
+```bash
+python3 -m venv .venv-tools
+.venv-tools/bin/python -m pip install -r environment/local-tools.txt
+.venv-tools/bin/python scripts/experiment.py prepare --suite robomimic --task can
+.venv-tools/bin/python scripts/experiment.py prepare --suite robomimic --task square
+.venv-tools/bin/python checks/correlated_ppo.py --task can
+.venv-tools/bin/python checks/correlated_ppo.py --task square
+.venv-tools/bin/python checks/episode_metrics.py
+DPPO_PYTHON="$PWD/.venv-tools/bin/python" bash scripts/run_experiment.sh smoke --suite robomimic --task can --dry-run
+```
+
+Reuse an existing environment and assets when available. The checks cover density/gradient agreement, sampling, exact conditional KL, checkpoint parity, and episode metrics. Passing them is an implementation check, not a task-performance result. `checks/eval_loading.py` additionally checks BC/RL loading after the task assets are prepared.
+
+## Linux training and evaluation
+
+Use Linux x86_64 with Conda and an allocated NVIDIA GPU for training. Read [the environment notes](environment/README.md) for simulator compatibility choices and Slurm examples.
+
+```bash
+bash scripts/bootstrap_cluster.sh robomimic
+conda activate "$PWD/.conda-dppo"
+source scripts/paths.sh
+python scripts/preflight.py --suite robomimic --require-cuda
+
+# Stage released assets before compute jobs.
+bash scripts/run_experiment.sh prepare --suite robomimic --task can
+bash scripts/run_experiment.sh smoke --suite robomimic --task can --seed 0
+bash scripts/run_experiment.sh finetune --suite robomimic --task can --seed 0
+```
+
+Replace `can` with `square` for the second task. The smoke run deliberately shrinks the budget and is not a paper reproduction. Normal fine-tuning preserves the released settings unless an override is explicitly supplied. Every run records the resolved config, dependency freeze, source and asset hashes, seed, and exit status in a new output directory.
+
+Evaluate BC with `--ft-denoising-steps 0`; evaluate a trained policy with its training value, normally 10:
+
+```bash
+bash scripts/run_experiment.sh eval --suite robomimic --task can \
+  --checkpoint /absolute/path/to/state_150.pt --ft-denoising-steps 10 --seed 10000
+```
+
+Controlled experiments use `scripts/controlled_campaign.py prepare` followed by `pilot`, with a task-specific preparation receipt. See the fixed protocols before changing budgets or launching arrays. `scripts/slurm_job.sh` is a generic submission entry point. `scripts/ice_job.sh` and `scripts/ice_payload.sh` support disposable node-local environments on PACE ICE; resource settings must fit the submitting account, and `DPPO_CONDA_BASE` can override the default `$HOME/anaconda3` installation.
+
+This project reproduces **fine-tuning from published checkpoints**. Reproducing BC pretraining is separate: the released Can pretraining schedule and the checkpoint selected by its fine-tuning config need reconciliation first.
+
+## Repository contents
+
+`scripts/` contains launchers, calibration, evaluation, and analysis. `experiments/` contains the covariance-aware policy and evaluation adapters. `checks/` contains focused mathematical/model checks and compact results. The original policy uses a normalized PPO surrogate; the controlled arms retain that normalization and use matching Gaussian sampling/scoring.
+
+Downloaded data, weights, environments, raw run logs, and private cluster access notes are excluded from Git. They remain in the local/cluster workspace. The committed JSON summaries and figures support the reported findings; rerunning analyses that consume raw checkpoints or rollouts requires those inputs. Do not overwrite another experiment's output directory or modify the pinned upstream implementation for a new method branch.

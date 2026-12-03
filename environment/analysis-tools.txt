@@ -1,0 +1,3 @@
+# Local scientific figures only; separate from the cluster reproduction stack.
+matplotlib==3.9.2
+numpy==1.26.4
