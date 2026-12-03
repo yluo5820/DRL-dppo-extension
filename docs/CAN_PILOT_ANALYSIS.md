@@ -2,7 +2,7 @@
 
 Analysis date: December 3, 2026. Primary evidence: the completed seed-0 cluster runs, their resolved configurations, learning logs, update diagnostics, final evaluation files, and saved model checkpoints. Background: the DPPO paper. This is a research-progress analysis, not evidence of a statistically established method improvement.
 
-The follow-up proposed in Part 3 has since been implemented and submitted as Can checkpoint audits plus **five** Square arms, including original DPPO. The current [execution protocol](SQUARE_AND_AUDIT_PROTOCOL.md) supersedes the earlier four-arm proposal and performance gate below. Use [the team handoff](TEAM_HANDOFF.md) for current ownership and parallel project directions.
+The follow-up proposed in Part 3 has since been implemented and submitted as Can checkpoint audits plus **five** Square arms, including original DPPO. The current [execution protocol](SQUARE_AND_AUDIT_PROTOCOL.md) supersedes the earlier four-arm proposal and performance gate below. Use [the research plan](RESEARCH_PLAN.md) for the overall direction, next experiments, and potential extensions.
 
 ## Part 1: What the experiments teach
 

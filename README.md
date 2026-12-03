@@ -2,7 +2,7 @@
 
 A course project reproducing [Diffusion Policy Policy Optimization](https://arxiv.org/abs/2409.00588) and testing whether temporal structure in diffusion noise makes exploration more useful for reinforcement learning.
 
-**Start with [the teammate handoff](docs/TEAM_HANDOFF.md).** It consolidates the current direction, ownership, completed findings, next experiments, and alternative directions available to a teammate. Yiran is pursuing correlated-noise exploration; PPO ratio-normalization analysis is the recommended complementary direction.
+**Start with [the research plan](docs/RESEARCH_PLAN.md).** It covers the overall project goals, findings so far, Yiran’s planned experiments, and examples of potential future directions. The current focus is correlated-noise exploration; PPO ratio normalization is one complementary question.
 
 ## Current findings and work
 
@@ -18,11 +18,11 @@ The next batch is submitted: paired Can checkpoint audits and a five-arm Square 
 
 | Document | Purpose |
 | --- | --- |
-| [Team handoff](docs/TEAM_HANDOFF.md) | Current plan, division of work, results, and future directions |
+| [Research plan](docs/RESEARCH_PLAN.md) | Overall goals, progress, next experiments, and potential future directions |
 | [Can learning and KL analysis](docs/CAN_PILOT_ANALYSIS.md) | Evidence behind the current conclusions |
 | [Square and audit protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) | Current experiment settings and measurements |
 | [Controlled Can protocol](docs/CONTROLLED_PILOT.md) | Completed four-arm pilot design |
-| [Research record](docs/RESEARCH_PLAN.md) | Literature review, mathematical details, and earlier decisions |
+| [Research notes](docs/RESEARCH_NOTES.md) | Literature review, mathematical details, and earlier decisions |
 | [Environment notes](environment/README.md) | Dependency versions, simulator setup, and evaluation conventions |
 | [Result inventory](checks/results/README.md) | Included evidence and how it relates to local raw runs |
 
