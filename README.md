@@ -29,8 +29,8 @@ The next batch is submitted: paired Can checkpoint audits and a five-arm Square 
 ## Get the pinned source
 
 ```bash
-git clone https://github.com/yluo5820/dppo-exploration-study.git
-cd dppo-exploration-study
+git clone https://github.com/yluo5820/DRL-dppo-extension.git
+cd DRL-dppo-extension
 python3 scripts/setup_upstream.py
 ```
 
