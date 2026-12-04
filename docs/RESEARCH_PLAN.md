@@ -10,7 +10,7 @@ The course goal is to reproduce DPPO fine-tuning, make a motivated modification,
 2. **Analyze the mechanism.** Trace how randomness in denoising changes action distributions, physical exploration, task behavior, and PPO updates. Use those measurements to distinguish competing explanations for learning results.
 3. **Test motivated modifications.** Start with temporal noise structure, compare against controls that separate structure from strength, and explain both improvements and failures. Other method questions can build on the same baseline and evaluation framework.
 
-The initial experimental scope is state-observation MLP policies on Can and Square. The seed-0 comparison is complete. The immediate priority is to repeat all five Square methods with training seeds 1 and 2 and analyze which effects persist. Broader benchmarks and complete BC pretraining are later extensions.
+The initial experimental scope is state-observation MLP policies on Can and Square. All five Square methods have completed training seeds 0, 1, and 2. The immediate priority is to explain their differences using the saved exploration and optimization diagnostics. Broader benchmarks and complete BC pretraining are later extensions.
 
 ## Current direction and hypothesis
 
@@ -74,32 +74,36 @@ Correlation has a large early end-of-update KL spike: its maximum update mean is
 
 The richer Can audit gives 490/500 successes for correlation and 491/500 for stronger iid. Only two failed episodes overlap, demonstrating different failure cases despite nearly equal aggregate scores. Their return and timing differences remain small: correlation gains 2.58 reward and reaches success 2.24 steps sooner on the capped all-episode measure, with paired intervals including zero for both differences.
 
-The [screening results](../checks/results/square-screen/analysis.json) include checkpoint summaries, paired comparisons, learning curves, and KL summaries. Every method currently has one training seed; episode-level intervals describe those fixed policies.
+The [screening results](../checks/results/square-screen/analysis.json) include checkpoint summaries, paired comparisons, learning curves, and KL summaries for seed 0. Their episode-level intervals describe those fixed policies; the completed training replications are summarized below.
 
-## Replication progress
+## Completed three-seed Square comparison
 
-All five training-seed-1 campaigns completed, including the 500-episode checkpoint audits. Final Square success is:
+All five methods completed training seeds 0, 1, and 2, including the 500-episode audits at checkpoints 10, 20, and 30. Each run uses 2.16M training interactions. Final Square success is:
 
-| Method | Seed 0 | Seed 1 | Mean over completed seeds |
-| --- | ---: | ---: | ---: |
-| Original DPPO | 75.6% | 74.0% | 74.8% |
-| Controlled iid | 74.0% | 70.8% | 72.4% |
-| Correlated noise | 74.6% | 74.4% | 74.5% |
-| Permuted correlation | 77.4% | 78.6% | 78.0% |
-| Stronger iid | 73.2% | 79.6% | 76.4% |
+| Method | Seed 0 | Seed 1 | Seed 2 | Three-seed mean |
+| --- | ---: | ---: | ---: | ---: |
+| Original DPPO | 75.6% | 74.0% | 74.4% | 74.67% |
+| Controlled iid | 74.0% | 70.8% | 72.2% | 72.33% |
+| Correlated noise | 74.6% | 74.4% | 78.2% | 75.73% |
+| Permuted correlation | 77.4% | 78.6% | 76.2% | 77.40% |
+| Stronger iid | 73.2% | 79.6% | 74.2% | 75.67% |
 
-The permutation beats natural ordering in both completed seeds. Correlation's small seed-0 lead over stronger iid reverses in seed 1. The current evidence therefore does not support a performance benefit from natural temporal ordering. The seed-1 permutation also has a substantial KL spike, so large updates are not unique to the correlated arm. See [the replication summary](../checks/results/square-screen/replication-progress.json) for per-seed metrics; these two completed seeds are not the final three-seed result.
+Correlation's final-success differences versus stronger iid are **+1.4, −5.2, and +4.0 percentage points**, averaging just **+0.07 points**. Its mean normalized learning-curve area is lower, **57.36% versus 58.33%**, and its mean episode return is lower, **154.47 versus 159.12**. There is no consistent performance benefit over the strength control. Square retains substantial task headroom, so saturation alone cannot explain this finding.
 
-Seed 2 was interrupted by infrastructure failures. Original DPPO finished training and checkpoint verification, but evaluation could not create its output directory because of a scratch file quota. IID could not save its final checkpoint; the other three tasks failed before training began. Recovery array **7537507** evaluates the intact original-DPPO checkpoints and reruns the four remaining methods with the same source, settings, and seed. Recovery outputs use the existing course shared storage, with approximately 215 GiB available at the December 4 check. All original records are preserved.
+The permutation has the highest mean final success, 77.40%, but loses to natural ordering in seed 2. Its mean learning-curve area, 58.17%, is slightly below stronger iid. These descriptive results motivate analyzing covariance orientation and PPO update geometry; they do not establish a reliable winning method from three seeds. Seed 0 was the initial screen, while seeds 1 and 2 were the prespecified replications. Evaluation episodes reuse the same cohort and are not additional independent training seeds.
+
+Large conditional-KL updates also vary by seed. The largest update means for correlated / permuted / stronger iid are 1.194 / 0.237 / 0.359 in seed 0, 0.614 / 0.903 / 0.154 in seed 1, and 0.287 / 0.196 / 0.256 in seed 2. The seed-0 correlation spike does not recur at that magnitude. These measurements use each policy's own states and covariance, so they do not isolate a causal optimization effect. The [replication summary](../checks/results/square-screen/replication-progress.json) contains per-seed curves, checkpoint scores, returns, and KL summaries.
+
+Seed 2 was interrupted by infrastructure failures. Original DPPO finished training and checkpoint verification, but evaluation could not create its output directory because of a scratch file quota. IID could not save its final checkpoint; the other three tasks failed before training began. Recovery array **7537507** completed on **December 4 at 12:26:55 EST**, evaluating the intact original-DPPO checkpoints and rerunning the four remaining methods with the same source, settings, and seed. All six tasks exited successfully; all checkpoint audits passed. Recovery outputs use the existing course shared storage, and all original records are preserved.
 
 ## Planned next experiments
 
-1. **Replicate all five Square methods with seeds 1 and 2.** Reuse the exact v11 source, released BC checkpoint, 31-iteration / 2.16M-interaction budget, and 201-iteration scheduler. Keep rho 0.1, the existing permutation, and Square’s calibrated iid amplitude 1.1 fixed. Including original DPPO and controlled iid gives a three-seed reference for the modification comparisons.
-2. **Compare effects across training seeds.** The primary comparison is correlated versus stronger iid; the permutation tests temporal ordering. Report each seed’s learning-curve area, final paired-audit success, return, and completion timing, alongside equal-weight averages across seeds. Check whether the early correlated KL spike and permutation lead recur.
+1. **Complete the mechanism analysis across all three seeds.** Aggregate the saved learned-policy dispersion, paired failure cases, and completion timing. Determine whether the BC-calibrated physical-strength match survives adaptation and whether temporal ordering changes how exploration is used.
+2. **Explain the permutation result.** Compare its learned exploration and optimization diagnostics with natural ordering and stronger iid. The highest mean final success alongside a slightly lower learning-curve area than stronger iid calls for a mechanism explanation before more training.
 3. **Resolve optimization explanations where useful.** Use end-of-update KL tails and learned-policy dispersion first. If drift remains a plausible explanation, compare action changes on shared observations and run a targeted KL-calibrated ablation.
 4. **Complete the paper-to-run comparison.** Map the released Can and Square settings to the corresponding published DPPO curves and compare behavior at matched interaction budgets. Keep the full Can replication, short Square screen, and multi-seed modification study distinct in the report.
 
-Each replication retains the 200-episode final evaluation and 500 paired episodes at checkpoints 10, 20, and 30, with the same evaluation seeds as seed 0. Array **7525344** completed seed 1; seed 2 is being recovered through array **7537507**, with at most two concurrent GPUs. Exact settings and execution records are in [the Square and audit protocol](SQUARE_AND_AUDIT_PROTOCOL.md).
+Each replication retained the 200-episode final evaluation and 500 paired episodes at checkpoints 10, 20, and 30, with the same evaluation seeds as seed 0. Array **7525344** completed seed 1; array **7537507** completed seed-2 recovery. No DRL jobs remain queued or running at the December 4 completion check. Exact settings and execution records are in [the Square and audit protocol](SQUARE_AND_AUDIT_PROTOCOL.md).
 
 Run technically valid experiments through unfavorable or inconclusive performance. Calibration quality is recorded rather than used to select favorable results. Long full-budget Can repeats and broad rho sweeps are lower priorities.
 
