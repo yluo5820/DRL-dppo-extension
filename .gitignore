@@ -21,6 +21,7 @@ slurm-*.out
 /checks/results/*
 !/checks/results/controlled-analysis/
 !/checks/results/frozen-summary/
+!/checks/results/square-screen/
 !/checks/results/README.md
 
 # Checkpoints, archives, and credentials are not source artifacts.

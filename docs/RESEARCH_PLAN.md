@@ -10,7 +10,7 @@ The course goal is to reproduce DPPO fine-tuning, make a motivated modification,
 2. **Analyze the mechanism.** Trace how randomness in denoising changes action distributions, physical exploration, task behavior, and PPO updates. Use those measurements to distinguish competing explanations for learning results.
 3. **Test motivated modifications.** Start with temporal noise structure, compare against controls that separate structure from strength, and explain both improvements and failures. Other method questions can build on the same baseline and evaluation framework.
 
-The initial experimental scope is state-observation MLP policies on Can and Square. The immediate priority is to finish the current comparison and identify which effects merit replication. Broader benchmarks and complete BC pretraining are later extensions.
+The initial experimental scope is state-observation MLP policies on Can and Square. The seed-0 comparison is complete. The immediate priority is to repeat all five Square methods with training seeds 1 and 2 and analyze which effects persist. Broader benchmarks and complete BC pretraining are later extensions.
 
 ## Current direction and hypothesis
 
@@ -36,7 +36,7 @@ The current study covers within-chunk correlation, the permutation control, phys
 
 ## What is complete and what we learned
 
-We reuse the [official code](https://github.com/irom-princeton/dppo), pinned at `cc7234ad7ff39a8f32de3af903606723a16f0648`. The reproduction starts from released BC checkpoints; it does not reproduce BC pretraining. Linux simulator, PPO update, checkpoint loading, and evaluation checks have passed. One full Can baseline and four shorter controlled Can runs completed, all with training seed 0.
+We reuse the [official code](https://github.com/irom-princeton/dppo), pinned at `cc7234ad7ff39a8f32de3af903606723a16f0648`. Can and Square are published Robomimic benchmarks in the DPPO paper, including Figure 5. The reproduction starts from released BC checkpoints; it does not reproduce BC pretraining. Our completed Can run replicates one released-code fine-tuning configuration, while a direct comparison against the published curve and additional baseline seeds remain part of the reproduction analysis. Linux simulator, PPO update, checkpoint loading, and evaluation checks have passed. One full Can baseline and four shorter controlled Can runs completed, all with training seed 0.
 
 | Can run | Training interactions | Final successes | Mean episode return |
 | --- | ---: | ---: | ---: |
@@ -54,18 +54,38 @@ The frozen-policy experiments give a useful mechanism result. Holding injected c
 
 Mean within-update conditional KL is about 20% higher for correlation than stronger iid, driven partly by occasional spikes; both arms have spikes. These measurements concern denoising transitions on each arm's own visited states. They do not establish that optimization drift caused a performance difference.
 
-See [the full Can analysis](CAN_PILOT_ANALYSIS.md) and [the numerical summaries and plots](../checks/results/controlled-analysis/) for the evidence. The earlier [research notes](RESEARCH_NOTES.md) contains the frozen results, derivations, and literature review.
+See [the full Can analysis](CAN_PILOT_ANALYSIS.md) and [the numerical summaries and plots](../checks/results/controlled-analysis/) for the evidence. The earlier [research notes](RESEARCH_NOTES.md) contain the frozen results, derivations, and literature review.
+
+## Square screen and richer Can evaluation
+
+All seed-0 Square runs and both tasks’ checkpoint audits completed successfully. The starting Square BC checkpoint scored 41% on its 200-episode evaluation. After 2.16M training interactions per method, the common 500-episode checkpoint-30 audit gave:
+
+| Square method | Success | Mean episode return | Normalized learning-curve area |
+| --- | ---: | ---: | ---: |
+| Original DPPO | 75.6% | 154.054 | 55.67% |
+| Controlled iid | 74.0% | 150.882 | 56.58% |
+| Correlated rho 0.1 | 74.6% | 144.678 | 56.25% |
+| Permuted rho 0.1 | 77.4% | 158.538 | 58.00% |
+| Iid amplitude 1.1 | 73.2% | 152.456 | 56.58% |
+
+The curve area uses four evaluations on the original training stream; the 500-episode audit uses a separate, explicitly paired cohort. These cohorts should not be pooled. Square has substantial remaining headroom, but correlation has not shown a clear advantage: its final success is 1.4 percentage points above stronger iid, with a paired episode-bootstrap interval of −3.4 to +6.2 points, while its return and learning-curve area are lower. The permutation leads this seed’s final success and curve area.
+
+Correlation has a large early end-of-update KL spike: its maximum update mean is 1.194 nats at iteration 3, versus 0.359 for stronger iid. Its average update mean is 0.122 versus 0.078. These are transition KLs on each arm’s own rollout states, not marginal action KL or evidence that the spike caused a performance difference.
+
+The richer Can audit gives 490/500 successes for correlation and 491/500 for stronger iid. Only two failed episodes overlap, demonstrating different failure cases despite nearly equal aggregate scores. Their return and timing differences remain small: correlation gains 2.58 reward and reaches success 2.24 steps sooner on the capped all-episode measure, with paired intervals including zero for both differences.
+
+The [screening results](../checks/results/square-screen/analysis.json) include checkpoint summaries, paired comparisons, learning curves, and KL summaries. Every method currently has one training seed; episode-level intervals describe those fixed policies.
 
 ## Planned next experiments
 
-Yiran’s next steps are listed below. The Can audit and Square batch have been submitted. The recorded December 3 queue check found the first two Can audit tasks running, Square preparation waiting for CPU resources, and Square training waiting on that preparation. Job identifiers and exact settings are in [the Square and audit protocol](SQUARE_AND_AUDIT_PROTOCOL.md); these are execution snapshots, not completed Square results.
+1. **Replicate all five Square methods with seeds 1 and 2.** Reuse the exact v11 source, released BC checkpoint, 31-iteration / 2.16M-interaction budget, and 201-iteration scheduler. Keep rho 0.1, the existing permutation, and Square’s calibrated iid amplitude 1.1 fixed. Including original DPPO and controlled iid gives a three-seed reference for the modification comparisons.
+2. **Compare effects across training seeds.** The primary comparison is correlated versus stronger iid; the permutation tests temporal ordering. Report each seed’s learning-curve area, final paired-audit success, return, and completion timing, alongside equal-weight averages across seeds. Check whether the early correlated KL spike and permutation lead recur.
+3. **Resolve optimization explanations where useful.** Use end-of-update KL tails and learned-policy dispersion first. If drift remains a plausible explanation, compare action changes on shared observations and run a targeted KL-calibrated ablation.
+4. **Complete the paper-to-run comparison.** Map the released Can and Square settings to the corresponding published DPPO curves and compare behavior at matched interaction budgets. Keep the full Can replication, short Square screen, and multi-seed modification study distinct in the report.
 
-1. **Audit saved Can policies.** Evaluate checkpoints 10, 20, and 30 from each controlled run on 500 explicitly paired episodes. Save episode identities, return, time to first success, later loss of success, action roughness, and end-effector motion. Add repeated-start stochastic probes to check whether physical dispersion matching survives learning. This uses existing checkpoints rather than new Can training.
-2. **Run five Square arms.** Original DPPO plus the four controls each receive 31 iterations, or 2.16M training interactions. Preserve the original 201-iteration learning-rate schedule, recalibrate iid amplitude on Square, and collect richer checkpoint evaluations from the start. Square is motivated by its exploration sensitivity and precision demands, rather than an assumption that a harder task guarantees a gain.
-3. **Measure update endpoints.** For controlled Square runs, record exact conditional KL after each complete PPO update, including median, p95, p99, and maximum. The sampled transition bank is fixed within an update and changes with the next rollout; it is not a shared cross-arm bank.
-4. **Replicate the informative comparison.** After the screen, prioritize seeds 1 and 2 for correlated versus calibrated iid, adding the permutation when testing a temporal-order claim. If optimization drift remains a plausible explanation, add a targeted KL-calibrated ablation rather than a broad hyperparameter sweep.
+Each replication retains the 200-episode final evaluation and 500 paired episodes at checkpoints 10, 20, and 30, with the same evaluation seeds as seed 0. Array **7525344** is submitted for the ten additional training runs, capped at two concurrent GPUs. Exact settings and execution records are in [the Square and audit protocol](SQUARE_AND_AUDIT_PROTOCOL.md).
 
-Run technically valid experiments through unfavorable or inconclusive performance. BC success and calibration quality are measured outcomes, not performance thresholds that cancel the Square study. A calibration mismatch is retained in the analysis. Long full-budget Can repeats and broad rho sweeps are lower priorities.
+Run technically valid experiments through unfavorable or inconclusive performance. Calibration quality is recorded rather than used to select favorable results. Long full-budget Can repeats and broad rho sweeps are lower priorities.
 
 ## Examples of potential future directions
 

@@ -36,12 +36,24 @@ The first analysis will compare matched-budget success/return curves, per-episod
 
 Immutable source: `bundles/source-square-audit-v11.tar.gz`, SHA256 `881bb54c25fc2176bb1c5ea2e1b45764fdf459f9d6ea07d74c4ce6ca61634187`. Square normalization and the released BC checkpoint were staged and hashes verified on ICE.
 
-| Job | Work | Last observed state |
+| Job | Work | Verified completion |
 | --- | --- | --- |
-| 7514315 | Square preparation | Pending resources |
-| 7514323, tasks 0–3 | Can iid / correlated / permuted / scaled audits | First two running; remaining tasks wait for concurrency slots |
-| 7514324, tasks 0–4 | Square upstream / iid / correlated / permuted / scaled | Pending `afterok:7514315` |
+| 7514315 | Square preparation | Passed, 13m33s |
+| 7514323, tasks 0–3 | Can iid / correlated / permuted / scaled audits | All passed; 6,000 full evaluation episodes |
+| 7514324, tasks 0–4 | Square upstream / iid / correlated / permuted / scaled | All passed; training, 200-episode evaluations, and 7,500 full audit episodes |
 
-Local Can/Square model checks, Square BC/RL evaluation loading, endpoint-KL checks, analytical episode metrics, Python compilation, and shell syntax checks passed before submission. Simulator/audit integration is verified inside the allocations. These are submission records, not completed results; `checks/results/cluster-jobs.json` records subsequent observations.
+Local Can/Square model checks, Square BC/RL evaluation loading, endpoint-KL checks, analytical episode metrics, Python compilation, and shell syntax checks passed before submission. All cluster campaign receipts subsequently passed. The last seed-0 Square run finished December 3 at 20:55 EST. Raw episode success and return agree with saved summaries, and paired identifiers and initial observations match across arms and checkpoints. The local `checks/results/cluster-jobs.json` records scheduler observations.
 
-Startup observation: both initial Can allocations passed import preflight and created their simulator workers. IID checkpoint 10 completed its first 20 full episodes without rollout/data assertions; the full audit and learned-policy branch probes are still in progress.
+## Replication protocol for seeds 1 and 2
+
+Recorded December 3 after inspecting seed 0 and before running the additional training seeds. Repeat **all five arms** for seeds 1 and 2, giving three training seeds per method when combined with the initial screen. This retains both the original DPPO reference and controlled iid reference alongside the correlated, permuted, and stronger-iid comparisons.
+
+Reuse the exact immutable v11 source bundle and successful Square preparation receipt. Keep rho 0.1, permutation [0,2,1,3], and calibrated iid amplitude **1.1** fixed. Do not recalibrate on new training seeds. The calibration's fresh-start scaled/correlated physical variance ratio was 1.035; this measures the BC checkpoint, not later policies.
+
+Each new run keeps the original 31-iteration / 2.16M-interaction budget and 201-iteration scheduler cycle. The 200-episode final evaluation and 500-episode audits at checkpoints 10/20/30 retain the same evaluation seeds as seed 0, including the stochastic branch probes. Reusing evaluation conditions permits comparisons across trained policies; episodes remain nested within each training seed.
+
+Primary comparison: correlated versus stronger iid, using normalized success-curve area over 0–2.16M interactions and final paired-audit success. The permutation tests whether natural temporal ordering matters. Report individual training-seed outcomes and equal-weight averages across seeds, with seed-0 screening identified separately from the two replications. Secondary outcomes are return, capped time to success, exploration dispersion, and end-of-update KL tails. Check whether seed 0's early correlated KL spike and permutation lead recur; do not select the best checkpoint or discard unsuccessful seeds.
+
+Submit one ten-task array, at most two concurrent. Task IDs 0–4 map to seed 1 and IDs 5–9 to seed 2; within each group the order is upstream / iid / correlated / permuted / scaled. Each task requests one NVIDIA GPU, 16 CPUs, 64 GiB, and a six-hour limit, matching seed 0. `scripts/ice_square_replicates.sh` only chooses the arm, seed, and fresh output directory; the training implementation remains the already tested v11 bundle. This adds 21.6M training interactions and 15,000 audit episodes in total.
+
+Replication array **7525344** was submitted December 3 at 21:54 EST and is awaiting allocation at the recorded queue check. The successful preparation is reused directly; no pending preparation dependency is required. The array wrapper SHA256 is `cc1bf719fc8140ad54591a2d3d11aaf6cb09b3b40fa1441afde4c35d317dee47`. Local tests verified all ten arm/seed mappings and rejected an invalid task index.

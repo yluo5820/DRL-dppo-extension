@@ -1,0 +1,1136 @@
+{
+  "observed_utc": "2026-12-04T02:48:56.849797+00:00",
+  "scope": "One training seed per method; paired episode bootstrap intervals concern these fixed policies, not training-seed variability.",
+  "tasks": {
+    "can": {
+      "paired_identifiers_and_initial_observations_verified": true,
+      "arms": {
+        "iid": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 428,
+            "success_rate": 0.856,
+            "mean_episode_return": 131.638,
+            "mean_success_time_capped_steps": 172.656,
+            "fraction_losing_success_given_success": 0.002336448598130841,
+            "mean_full_sequence_roughness": 0.05915879085659981,
+            "mean_conditional_eef_variance_m2": 0.002839103149937191
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 469,
+            "success_rate": 0.938,
+            "mean_episode_return": 157.678,
+            "mean_success_time_capped_steps": 147.112,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.0679624006152153,
+            "mean_conditional_eef_variance_m2": 0.001577477865031657
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 479,
+            "success_rate": 0.958,
+            "mean_episode_return": 165.314,
+            "mean_success_time_capped_steps": 139.744,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.06939174979925156,
+            "mean_conditional_eef_variance_m2": 0.0010896213896336698
+          }
+        },
+        "correlated": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 450,
+            "success_rate": 0.9,
+            "mean_episode_return": 139.062,
+            "mean_success_time_capped_steps": 165.592,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.058985818177461624,
+            "mean_conditional_eef_variance_m2": 0.003658688046773418
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 476,
+            "success_rate": 0.952,
+            "mean_episode_return": 163.524,
+            "mean_success_time_capped_steps": 141.376,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.06555157899856567,
+            "mean_conditional_eef_variance_m2": 0.0017523109567854542
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 490,
+            "success_rate": 0.98,
+            "mean_episode_return": 172.456,
+            "mean_success_time_capped_steps": 132.784,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.06861427426338196,
+            "mean_conditional_eef_variance_m2": 0.001506705363610165
+          }
+        },
+        "permuted": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 434,
+            "success_rate": 0.868,
+            "mean_episode_return": 133.676,
+            "mean_success_time_capped_steps": 170.744,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.05876719579100609,
+            "mean_conditional_eef_variance_m2": 0.004002757032425873
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 473,
+            "success_rate": 0.946,
+            "mean_episode_return": 157.678,
+            "mean_success_time_capped_steps": 147.2,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.060704268515110016,
+            "mean_conditional_eef_variance_m2": 0.0021773351698708065
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 493,
+            "success_rate": 0.986,
+            "mean_episode_return": 172.984,
+            "mean_success_time_capped_steps": 132.152,
+            "fraction_losing_success_given_success": 0.002028397565922921,
+            "mean_full_sequence_roughness": 0.06383717805147171,
+            "mean_conditional_eef_variance_m2": 0.0015889084475144148
+          }
+        },
+        "scaled": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 452,
+            "success_rate": 0.904,
+            "mean_episode_return": 139.154,
+            "mean_success_time_capped_steps": 165.56,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.054285530000925064,
+            "mean_conditional_eef_variance_m2": 0.0033575546115711128
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 481,
+            "success_rate": 0.962,
+            "mean_episode_return": 161.072,
+            "mean_success_time_capped_steps": 143.928,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.061386723071336746,
+            "mean_conditional_eef_variance_m2": 0.0020904268317120437
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 491,
+            "success_rate": 0.982,
+            "mean_episode_return": 169.876,
+            "mean_success_time_capped_steps": 135.024,
+            "fraction_losing_success_given_success": 0.024439918533604887,
+            "mean_full_sequence_roughness": 0.056504081934690475,
+            "mean_conditional_eef_variance_m2": 0.0013157612646458095
+          }
+        }
+      },
+      "comparisons": {
+        "correlated_minus_iid": {
+          "10": {
+            "success": {
+              "mean_difference": 0.044,
+              "paired_episode_bootstrap_95": [
+                0.016,
+                0.074
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 7.424,
+              "paired_episode_bootstrap_95": [
+                2.9259000000000004,
+                11.944199999999999
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -7.064,
+              "paired_episode_bootstrap_95": [
+                -11.44,
+                -2.712
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 412,
+              "only_correlated": 38,
+              "only_control": 16,
+              "both_failed": 34
+            }
+          },
+          "20": {
+            "success": {
+              "mean_difference": 0.014,
+              "paired_episode_bootstrap_95": [
+                -0.006,
+                0.034
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 5.846,
+              "paired_episode_bootstrap_95": [
+                2.552,
+                9.30205
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -5.736,
+              "paired_episode_bootstrap_95": [
+                -9.12,
+                -2.512
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 459,
+              "only_correlated": 17,
+              "only_control": 10,
+              "both_failed": 14
+            }
+          },
+          "30": {
+            "success": {
+              "mean_difference": 0.022,
+              "paired_episode_bootstrap_95": [
+                0.004,
+                0.04
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 7.142,
+              "paired_episode_bootstrap_95": [
+                3.8198,
+                10.582249999999997
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -6.96,
+              "paired_episode_bootstrap_95": [
+                -10.328,
+                -3.744
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 474,
+              "only_correlated": 16,
+              "only_control": 5,
+              "both_failed": 5
+            }
+          }
+        },
+        "correlated_minus_permuted": {
+          "10": {
+            "success": {
+              "mean_difference": 0.032,
+              "paired_episode_bootstrap_95": [
+                0.006,
+                0.058
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 5.386,
+              "paired_episode_bootstrap_95": [
+                1.3239500000000002,
+                9.478149999999998
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -5.152,
+              "paired_episode_bootstrap_95": [
+                -9.16,
+                -1.216
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 419,
+              "only_correlated": 31,
+              "only_control": 15,
+              "both_failed": 35
+            }
+          },
+          "20": {
+            "success": {
+              "mean_difference": 0.006,
+              "paired_episode_bootstrap_95": [
+                -0.014,
+                0.026
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 5.846,
+              "paired_episode_bootstrap_95": [
+                2.464,
+                9.25605
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -5.824,
+              "paired_episode_bootstrap_95": [
+                -9.136,
+                -2.52
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 462,
+              "only_correlated": 14,
+              "only_control": 11,
+              "both_failed": 13
+            }
+          },
+          "30": {
+            "success": {
+              "mean_difference": -0.006,
+              "paired_episode_bootstrap_95": [
+                -0.02,
+                0.008
+              ]
+            },
+            "episode_return": {
+              "mean_difference": -0.528,
+              "paired_episode_bootstrap_95": [
+                -3.318,
+                2.18
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": 0.632,
+              "paired_episode_bootstrap_95": [
+                -2.024,
+                3.3521999999999967
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 485,
+              "only_correlated": 5,
+              "only_control": 8,
+              "both_failed": 2
+            }
+          }
+        },
+        "correlated_minus_scaled": {
+          "10": {
+            "success": {
+              "mean_difference": -0.004,
+              "paired_episode_bootstrap_95": [
+                -0.03,
+                0.022
+              ]
+            },
+            "episode_return": {
+              "mean_difference": -0.092,
+              "paired_episode_bootstrap_95": [
+                -4.108149999999999,
+                4.024049999999999
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": 0.032,
+              "paired_episode_bootstrap_95": [
+                -3.976,
+                3.936199999999997
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 429,
+              "only_correlated": 21,
+              "only_control": 23,
+              "both_failed": 27
+            }
+          },
+          "20": {
+            "success": {
+              "mean_difference": -0.01,
+              "paired_episode_bootstrap_95": [
+                -0.032,
+                0.01
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 2.452,
+              "paired_episode_bootstrap_95": [
+                -0.95805,
+                5.856049999999999
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -2.552,
+              "paired_episode_bootstrap_95": [
+                -5.872,
+                0.7521999999999971
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 464,
+              "only_correlated": 12,
+              "only_control": 17,
+              "both_failed": 7
+            }
+          },
+          "30": {
+            "success": {
+              "mean_difference": -0.002,
+              "paired_episode_bootstrap_95": [
+                -0.018,
+                0.012
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 2.58,
+              "paired_episode_bootstrap_95": [
+                -0.25809999999999994,
+                5.326
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -2.24,
+              "paired_episode_bootstrap_95": [
+                -4.92,
+                0.528
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 483,
+              "only_correlated": 7,
+              "only_control": 8,
+              "both_failed": 2
+            }
+          }
+        }
+      }
+    },
+    "square": {
+      "paired_identifiers_and_initial_observations_verified": true,
+      "arms": {
+        "upstream": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 253,
+            "success_rate": 0.506,
+            "mean_episode_return": 87.518,
+            "mean_success_time_capped_steps": 315.224,
+            "fraction_losing_success_given_success": 0.011857707509881422,
+            "mean_full_sequence_roughness": 0.021084526553750038,
+            "mean_conditional_eef_variance_m2": 0.0032849504332920555
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 331,
+            "success_rate": 0.662,
+            "mean_episode_return": 125.844,
+            "mean_success_time_capped_steps": 277.928,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.02036372199654579,
+            "mean_conditional_eef_variance_m2": 0.0025354985255268843
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 378,
+            "success_rate": 0.756,
+            "mean_episode_return": 154.054,
+            "mean_success_time_capped_steps": 249.968,
+            "fraction_losing_success_given_success": 0.0026455026455026454,
+            "mean_full_sequence_roughness": 0.02134070172905922,
+            "mean_conditional_eef_variance_m2": 0.0022739009805329427
+          },
+          "standard_evaluation": {
+            "num_episode": 200,
+            "eval_success_rate": 0.73,
+            "eval_episode_reward": 145.13,
+            "eval_best_reward": 0.73,
+            "time": 126.11383390426636
+          },
+          "training_evaluations": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.375,
+              "eval_episode_reward": 63.93
+            },
+            {
+              "itr": 10,
+              "step": 720000,
+              "eval_success_rate": 0.455,
+              "eval_episode_reward": 76.675
+            },
+            {
+              "itr": 20,
+              "step": 1440000,
+              "eval_success_rate": 0.66,
+              "eval_episode_reward": 117.685
+            },
+            {
+              "itr": 30,
+              "step": 2160000,
+              "eval_success_rate": 0.735,
+              "eval_episode_reward": 150.315
+            }
+          ],
+          "normalized_success_auc": 0.5566666666666666
+        },
+        "iid": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 256,
+            "success_rate": 0.512,
+            "mean_episode_return": 92.726,
+            "mean_success_time_capped_steps": 310.272,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.023269763216376305,
+            "mean_conditional_eef_variance_m2": 0.0030771389867260035
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 314,
+            "success_rate": 0.628,
+            "mean_episode_return": 122.926,
+            "mean_success_time_capped_steps": 280.68,
+            "fraction_losing_success_given_success": 0.0031847133757961785,
+            "mean_full_sequence_roughness": 0.024158481508493423,
+            "mean_conditional_eef_variance_m2": 0.0031413511158732118
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 370,
+            "success_rate": 0.74,
+            "mean_episode_return": 150.882,
+            "mean_success_time_capped_steps": 253.36,
+            "fraction_losing_success_given_success": 0.002702702702702703,
+            "mean_full_sequence_roughness": 0.023144271224737167,
+            "mean_conditional_eef_variance_m2": 0.0031293220605593452
+          },
+          "standard_evaluation": {
+            "num_episode": 200,
+            "eval_success_rate": 0.755,
+            "eval_episode_reward": 155.32,
+            "eval_best_reward": 0.755,
+            "time": 126.00754642486572
+          },
+          "training_evaluations": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.385,
+              "eval_episode_reward": 61.43
+            },
+            {
+              "itr": 10,
+              "step": 720000,
+              "eval_success_rate": 0.5,
+              "eval_episode_reward": 88.16
+            },
+            {
+              "itr": 20,
+              "step": 1440000,
+              "eval_success_rate": 0.635,
+              "eval_episode_reward": 122.825
+            },
+            {
+              "itr": 30,
+              "step": 2160000,
+              "eval_success_rate": 0.74,
+              "eval_episode_reward": 157.61
+            }
+          ],
+          "normalized_success_auc": 0.5658333333333333,
+          "end_update_kl": {
+            "mean_of_update_means": 0.0699808346824004,
+            "median_of_update_means": 0.04975436255335808,
+            "maximum_update_mean": 0.2641124427318573,
+            "maximum_update_mean_iteration": 2,
+            "maximum_p99": 2.786531925201416
+          }
+        },
+        "correlated": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 272,
+            "success_rate": 0.544,
+            "mean_episode_return": 96.782,
+            "mean_success_time_capped_steps": 306.288,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.02629784122109413,
+            "mean_conditional_eef_variance_m2": 0.0036607795420447774
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 317,
+            "success_rate": 0.634,
+            "mean_episode_return": 126.254,
+            "mean_success_time_capped_steps": 277.408,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.026012253016233444,
+            "mean_conditional_eef_variance_m2": 0.003739536583911165
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 373,
+            "success_rate": 0.746,
+            "mean_episode_return": 144.678,
+            "mean_success_time_capped_steps": 259.6,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.023698987439274788,
+            "mean_conditional_eef_variance_m2": 0.0036654330417669246
+          },
+          "standard_evaluation": {
+            "num_episode": 200,
+            "eval_success_rate": 0.775,
+            "eval_episode_reward": 151.935,
+            "eval_best_reward": 0.775,
+            "time": 126.09356117248535
+          },
+          "training_evaluations": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.385,
+              "eval_episode_reward": 61.43
+            },
+            {
+              "itr": 10,
+              "step": 720000,
+              "eval_success_rate": 0.49,
+              "eval_episode_reward": 89.765
+            },
+            {
+              "itr": 20,
+              "step": 1440000,
+              "eval_success_rate": 0.615,
+              "eval_episode_reward": 110.99
+            },
+            {
+              "itr": 30,
+              "step": 2160000,
+              "eval_success_rate": 0.78,
+              "eval_episode_reward": 154.305
+            }
+          ],
+          "normalized_success_auc": 0.5625,
+          "end_update_kl": {
+            "mean_of_update_means": 0.12193015719262454,
+            "median_of_update_means": 0.0569152794778347,
+            "maximum_update_mean": 1.1937566995620728,
+            "maximum_update_mean_iteration": 3,
+            "maximum_p99": 16.927873611450195
+          }
+        },
+        "permuted": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 275,
+            "success_rate": 0.55,
+            "mean_episode_return": 95.424,
+            "mean_success_time_capped_steps": 307.688,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.024300001561641693,
+            "mean_conditional_eef_variance_m2": 0.0030200671250229312
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 307,
+            "success_rate": 0.614,
+            "mean_episode_return": 116.036,
+            "mean_success_time_capped_steps": 287.472,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.02139936201274395,
+            "mean_conditional_eef_variance_m2": 0.003247412150605046
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 387,
+            "success_rate": 0.774,
+            "mean_episode_return": 158.538,
+            "mean_success_time_capped_steps": 245.96,
+            "fraction_losing_success_given_success": 0.0,
+            "mean_full_sequence_roughness": 0.019050583243370056,
+            "mean_conditional_eef_variance_m2": 0.0030863007538768977
+          },
+          "standard_evaluation": {
+            "num_episode": 200,
+            "eval_success_rate": 0.78,
+            "eval_episode_reward": 161.66,
+            "eval_best_reward": 0.7825,
+            "time": 126.61809873580933
+          },
+          "training_evaluations": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.375,
+              "eval_episode_reward": 63.93
+            },
+            {
+              "itr": 10,
+              "step": 720000,
+              "eval_success_rate": 0.495,
+              "eval_episode_reward": 89.445
+            },
+            {
+              "itr": 20,
+              "step": 1440000,
+              "eval_success_rate": 0.655,
+              "eval_episode_reward": 130.59
+            },
+            {
+              "itr": 30,
+              "step": 2160000,
+              "eval_success_rate": 0.805,
+              "eval_episode_reward": 168.415
+            }
+          ],
+          "normalized_success_auc": 0.58,
+          "end_update_kl": {
+            "mean_of_update_means": 0.0641332149792176,
+            "median_of_update_means": 0.045709533616900444,
+            "maximum_update_mean": 0.23715561628341675,
+            "maximum_update_mean_iteration": 19,
+            "maximum_p99": 3.0911312103271484
+          }
+        },
+        "scaled": {
+          "10": {
+            "episodes": 500,
+            "successful_episodes": 262,
+            "success_rate": 0.524,
+            "mean_episode_return": 89.578,
+            "mean_success_time_capped_steps": 313.36,
+            "fraction_losing_success_given_success": 0.003816793893129771,
+            "mean_full_sequence_roughness": 0.026691652834415436,
+            "mean_conditional_eef_variance_m2": 0.0033924632344436738
+          },
+          "20": {
+            "episodes": 500,
+            "successful_episodes": 334,
+            "success_rate": 0.668,
+            "mean_episode_return": 124.576,
+            "mean_success_time_capped_steps": 279.208,
+            "fraction_losing_success_given_success": 0.0029940119760479044,
+            "mean_full_sequence_roughness": 0.02246090956032276,
+            "mean_conditional_eef_variance_m2": 0.003882003175761313
+          },
+          "30": {
+            "episodes": 500,
+            "successful_episodes": 366,
+            "success_rate": 0.732,
+            "mean_episode_return": 152.456,
+            "mean_success_time_capped_steps": 251.4,
+            "fraction_losing_success_given_success": 0.00273224043715847,
+            "mean_full_sequence_roughness": 0.02147594280540943,
+            "mean_conditional_eef_variance_m2": 0.002823585304431957
+          },
+          "standard_evaluation": {
+            "num_episode": 200,
+            "eval_success_rate": 0.705,
+            "eval_episode_reward": 142.97,
+            "eval_best_reward": 0.705,
+            "time": 125.06754517555237
+          },
+          "training_evaluations": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.385,
+              "eval_episode_reward": 61.43
+            },
+            {
+              "itr": 10,
+              "step": 720000,
+              "eval_success_rate": 0.485,
+              "eval_episode_reward": 82.105
+            },
+            {
+              "itr": 20,
+              "step": 1440000,
+              "eval_success_rate": 0.63,
+              "eval_episode_reward": 117.675
+            },
+            {
+              "itr": 30,
+              "step": 2160000,
+              "eval_success_rate": 0.78,
+              "eval_episode_reward": 163.23
+            }
+          ],
+          "normalized_success_auc": 0.5658333333333333,
+          "end_update_kl": {
+            "mean_of_update_means": 0.0778788563150626,
+            "median_of_update_means": 0.04360527545213699,
+            "maximum_update_mean": 0.35945820808410645,
+            "maximum_update_mean_iteration": 3,
+            "maximum_p99": 8.459484100341797
+          }
+        }
+      },
+      "comparisons": {
+        "correlated_minus_upstream": {
+          "10": {
+            "success": {
+              "mean_difference": 0.038,
+              "paired_episode_bootstrap_95": [
+                -0.018,
+                0.094
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 9.264,
+              "paired_episode_bootstrap_95": [
+                -1.52205,
+                19.676649999999988
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -8.936,
+              "paired_episode_bootstrap_95": [
+                -19.1042,
+                1.584
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 164,
+              "only_correlated": 108,
+              "only_control": 89,
+              "both_failed": 139
+            }
+          },
+          "20": {
+            "success": {
+              "mean_difference": -0.028,
+              "paired_episode_bootstrap_95": [
+                -0.078,
+                0.024
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 0.41,
+              "paired_episode_bootstrap_95": [
+                -10.27465,
+                11.422149999999998
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -0.52,
+              "paired_episode_bootstrap_95": [
+                -11.232399999999998,
+                9.920199999999998
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 238,
+              "only_correlated": 79,
+              "only_control": 93,
+              "both_failed": 90
+            }
+          },
+          "30": {
+            "success": {
+              "mean_difference": -0.01,
+              "paired_episode_bootstrap_95": [
+                -0.054,
+                0.034
+              ]
+            },
+            "episode_return": {
+              "mean_difference": -9.376,
+              "paired_episode_bootstrap_95": [
+                -19.09205,
+                0.2741999999999971
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": 9.632,
+              "paired_episode_bootstrap_95": [
+                0.17580000000000018,
+                19.120199999999997
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 309,
+              "only_correlated": 64,
+              "only_control": 69,
+              "both_failed": 58
+            }
+          }
+        },
+        "correlated_minus_iid": {
+          "10": {
+            "success": {
+              "mean_difference": 0.032,
+              "paired_episode_bootstrap_95": [
+                -0.02,
+                0.084
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 4.056,
+              "paired_episode_bootstrap_95": [
+                -6.37605,
+                14.59005
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -3.984,
+              "paired_episode_bootstrap_95": [
+                -14.2562,
+                6.208
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 176,
+              "only_correlated": 96,
+              "only_control": 80,
+              "both_failed": 148
+            }
+          },
+          "20": {
+            "success": {
+              "mean_difference": 0.006,
+              "paired_episode_bootstrap_95": [
+                -0.048,
+                0.06
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 3.328,
+              "paired_episode_bootstrap_95": [
+                -7.710249999999999,
+                14.042199999999998
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -3.272,
+              "paired_episode_bootstrap_95": [
+                -13.7282,
+                7.496
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 224,
+              "only_correlated": 93,
+              "only_control": 90,
+              "both_failed": 93
+            }
+          },
+          "30": {
+            "success": {
+              "mean_difference": 0.006,
+              "paired_episode_bootstrap_95": [
+                -0.04,
+                0.054
+              ]
+            },
+            "episode_return": {
+              "mean_difference": -6.204,
+              "paired_episode_bootstrap_95": [
+                -16.21825,
+                4.0441999999999965
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": 6.24,
+              "paired_episode_bootstrap_95": [
+                -3.76,
+                16.048199999999994
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 300,
+              "only_correlated": 73,
+              "only_control": 70,
+              "both_failed": 57
+            }
+          }
+        },
+        "correlated_minus_permuted": {
+          "10": {
+            "success": {
+              "mean_difference": -0.006,
+              "paired_episode_bootstrap_95": [
+                -0.062,
+                0.048
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 1.358,
+              "paired_episode_bootstrap_95": [
+                -9.39625,
+                11.788549999999992
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -1.4,
+              "paired_episode_bootstrap_95": [
+                -11.6002,
+                9.07259999999999
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 177,
+              "only_correlated": 95,
+              "only_control": 98,
+              "both_failed": 130
+            }
+          },
+          "20": {
+            "success": {
+              "mean_difference": 0.02,
+              "paired_episode_bootstrap_95": [
+                -0.032,
+                0.07
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 10.218,
+              "paired_episode_bootstrap_95": [
+                -0.2180999999999999,
+                20.308199999999996
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -10.064,
+              "paired_episode_bootstrap_95": [
+                -19.92,
+                0.08
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 226,
+              "only_correlated": 91,
+              "only_control": 81,
+              "both_failed": 102
+            }
+          },
+          "30": {
+            "success": {
+              "mean_difference": -0.028,
+              "paired_episode_bootstrap_95": [
+                -0.074,
+                0.018
+              ]
+            },
+            "episode_return": {
+              "mean_difference": -13.86,
+              "paired_episode_bootstrap_95": [
+                -23.8221,
+                -3.9319000000000015
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": 13.64,
+              "paired_episode_bootstrap_95": [
+                3.9518,
+                23.400199999999995
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 309,
+              "only_correlated": 64,
+              "only_control": 78,
+              "both_failed": 49
+            }
+          }
+        },
+        "correlated_minus_scaled": {
+          "10": {
+            "success": {
+              "mean_difference": 0.02,
+              "paired_episode_bootstrap_95": [
+                -0.036,
+                0.076
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 7.204,
+              "paired_episode_bootstrap_95": [
+                -3.2842499999999997,
+                17.4201
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -7.072,
+              "paired_episode_bootstrap_95": [
+                -17.056,
+                3.160199999999997
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 170,
+              "only_correlated": 102,
+              "only_control": 92,
+              "both_failed": 136
+            }
+          },
+          "20": {
+            "success": {
+              "mean_difference": -0.034,
+              "paired_episode_bootstrap_95": [
+                -0.086,
+                0.018
+              ]
+            },
+            "episode_return": {
+              "mean_difference": 1.678,
+              "paired_episode_bootstrap_95": [
+                -8.636249999999999,
+                11.904349999999996
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": -1.8,
+              "paired_episode_bootstrap_95": [
+                -11.8002,
+                8.232
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 236,
+              "only_correlated": 81,
+              "only_control": 98,
+              "both_failed": 85
+            }
+          },
+          "30": {
+            "success": {
+              "mean_difference": 0.014,
+              "paired_episode_bootstrap_95": [
+                -0.034,
+                0.062
+              ]
+            },
+            "episode_return": {
+              "mean_difference": -7.778,
+              "paired_episode_bootstrap_95": [
+                -18.20845,
+                2.5960499999999995
+              ]
+            },
+            "success_time_capped_steps": {
+              "mean_difference": 8.2,
+              "paired_episode_bootstrap_95": [
+                -1.864,
+                18.448199999999996
+              ]
+            },
+            "success_overlap": {
+              "both_successful": 295,
+              "only_correlated": 78,
+              "only_control": 71,
+              "both_failed": 56
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_bootstrap": {
+    "seed": 20261203,
+    "resamples": 10000,
+    "unit": "paired evaluation episode",
+    "confidence_level": 0.95,
+    "scope": "Fixed trained policies; not uncertainty across training seeds"
+  }
+}
