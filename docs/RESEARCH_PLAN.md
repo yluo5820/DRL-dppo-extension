@@ -90,7 +90,7 @@ All five training-seed-1 campaigns completed, including the 500-episode checkpoi
 
 The permutation beats natural ordering in both completed seeds. Correlation's small seed-0 lead over stronger iid reverses in seed 1. The current evidence therefore does not support a performance benefit from natural temporal ordering. The seed-1 permutation also has a substantial KL spike, so large updates are not unique to the correlated arm. See [the replication summary](../checks/results/square-screen/replication-progress.json) for per-seed metrics; these two completed seeds are not the final three-seed result.
 
-Seed 2 was interrupted by infrastructure failures. Original DPPO finished training and checkpoint verification, but evaluation could not create its output directory because of a scratch file quota. IID could not save its final checkpoint; the other three tasks failed before training began. Recovery array **7537507** evaluates the intact original-DPPO checkpoints and reruns the four remaining methods with the same source, settings, and seed. Recovery outputs use a separate writable filesystem, while all original records are preserved.
+Seed 2 was interrupted by infrastructure failures. Original DPPO finished training and checkpoint verification, but evaluation could not create its output directory because of a scratch file quota. IID could not save its final checkpoint; the other three tasks failed before training began. Recovery array **7537507** evaluates the intact original-DPPO checkpoints and reruns the four remaining methods with the same source, settings, and seed. Recovery outputs use the existing course shared storage, with approximately 215 GiB available at the December 4 check. All original records are preserved.
 
 ## Planned next experiments
 
