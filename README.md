@@ -12,6 +12,8 @@ Strong correlation increased frozen physical exploration but damaged frozen succ
 
 The paired Can audits and all three seeds of the five-arm Square study have completed. At 2.16M training interactions per run, mean final success is original DPPO 74.67%, controlled iid 72.33%, correlated 75.73%, permuted 77.40%, and stronger iid 75.67%. Correlation and stronger iid have nearly identical mean final success; correlation has lower mean learning-curve area and return. This provides no consistent temporal-correlation benefit despite substantial task headroom. Seed-2 file-quota failures were recovered with unchanged code and settings on the existing course shared storage. See the [research plan](docs/RESEARCH_PLAN.md) for findings and the [execution protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) for settings and job records.
 
+The [mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) finds lower early physical spread under permutation and no consistent explanation from average PPO update size. All saved short exploration probes have zero reward, so they do not establish useful exploration near task completion. The recommended [next experiment](docs/SQUARE_CROSSOVER_PROTOCOL.md) swaps covariance at fixed weights and common mid-episode states, with full continuations and shared-state denoising diagnostics.
+
 ![Can learning curves and conditional KL diagnostics](checks/results/controlled-analysis/learning-and-kl.png)
 
 ## Reading map
@@ -21,6 +23,8 @@ The paired Can audits and all three seeds of the five-arm Square study have comp
 | [Research plan](docs/RESEARCH_PLAN.md) | Overall goals, progress, next experiments, and potential future directions |
 | [Can learning and KL analysis](docs/CAN_PILOT_ANALYSIS.md) | Evidence behind the current conclusions |
 | [Square and audit protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) | Current experiment settings and measurements |
+| [Square mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) | Three-seed exploration, behavior, covariance geometry, and PPO evidence |
+| [Covariance crossover protocol](docs/SQUARE_CROSSOVER_PROTOCOL.md) | Prepared next frozen-policy experiment; not yet run |
 | [Controlled Can protocol](docs/CONTROLLED_PILOT.md) | Completed four-arm pilot design |
 | [Research notes](docs/RESEARCH_NOTES.md) | Literature review, mathematical details, and earlier decisions |
 | [Environment notes](environment/README.md) | Dependency versions, simulator setup, and evaluation conventions |

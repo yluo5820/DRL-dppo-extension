@@ -10,6 +10,7 @@ These are compact artifacts from the completed Can study and three-seed Square s
 | `controlled-analysis/common-noise-actions.npz` | Arrays used in the functional policy comparison |
 | `controlled-analysis/learning-and-kl.png` and `.pdf` | Learning and KL figures |
 | `square-screen/replication-progress.json` | Per-seed results for all three completed Square seeds, equal-weight descriptive averages, and recovery verification |
+| `square-screen/mechanisms/` | Three-seed paired behavior, learned exploration, PPO diagnostics, covariance calculations, source hashes, and PNG/PDF figures |
 | `square-screen/analysis.json` | Completed Can/Square checkpoint audits, paired episode comparisons, Square curves, and endpoint KL summaries |
 | `frozen-summary/` | Frozen-policy summary exports with source hashes; cluster output paths removed, numerical findings unchanged |
 
