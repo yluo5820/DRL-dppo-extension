@@ -80,7 +80,7 @@ This directly tests whether a sampler produces more successful continuations fro
 
 The experiment will not retroactively separate exploration history from PPO optimization in the original training runs. Its value is to determine whether there is a direct behavioral advantage worth pursuing and whether a common-state update difference remains. If a sampler advantage appears across fixed checkpoints, investigate that exploration mechanism. If it does not and the shared-state drift differences persist, the next training ablation should compare natural/permuted noise under an explicit conditional-KL budget. That tests update magnitude; it would still not eliminate every gradient-direction effect.
 
-This is more informative now than another rho sweep or more unmodified seeds: it tests a specific mechanism while reusing all completed training. No additional training jobs were submitted during this analysis.
+This is more informative now than another rho sweep or more unmodified seeds: it tests a specific mechanism while reusing all completed training. The user subsequently authorized submission; preparation job **7553968** and dependent frozen-evaluation array **7553969** were submitted December 4 at 17:18 EST. No additional training is included.
 
 ## Reproduction and verification
 

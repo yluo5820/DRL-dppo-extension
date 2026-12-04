@@ -1,6 +1,6 @@
-# Next experiment: covariance crossover at fixed weights and states
+# Covariance crossover at fixed weights and states
 
-Proposed December 4, 2026, after the [three-seed mechanism analysis](SQUARE_MECHANISM_ANALYSIS.md). This protocol is prepared for implementation; it has not been submitted or run.
+Specified December 4, 2026, after the [three-seed mechanism analysis](SQUARE_MECHANISM_ANALYSIS.md). Implemented and submitted at **17:18 EST**: preparation job **7553968** and dependent array **7553969**. Submission is not evidence that simulator checks or scientific conditions have completed.
 
 ## Question and interventions
 
@@ -24,7 +24,7 @@ For each of the 39 conditions, run eight paired noise draws from every branch po
 
 Total: **12,480 continuations**, with **3,244,800 continuation interactions**. Replaying the prefixes costs an additional **1,747,200 interactions**, for **4,992,000** plus approximately 4,000 interactions to create the reference prefixes. Count all replay work in the compute report. This is a frozen diagnostic, not additional training or an RL sample-efficiency result.
 
-Record task success, remaining episode return, capped time to first success after branching, success maintenance, EEF dispersion at fixed offsets, action roughness, and action saturation/clipping statistics. Report task-quality changes alongside physical dispersion; do not equate lower or higher dispersion with useful exploration. Use within-checkpoint sampler contrasts as the primary comparison. Report checkpoint origin, training seed, checkpoint age, and branch time separately before any aggregate.
+Record task success, remaining episode return, capped time to first success after branching, success maintenance, EEF dispersion at fixed offsets, action roughness, and the fraction of normalized action coordinates outside [-1,1]. The last metric is an out-of-range proxy, not a measurement of every controller's internal clipping. Report task-quality changes alongside physical dispersion; do not equate lower or higher dispersion with useful exploration. Use within-checkpoint sampler contrasts as the primary comparison. Report checkpoint origin, training seed, checkpoint age, and branch time separately before any aggregate.
 
 Bootstrap the 20 reference reset trajectories as clusters, retaining both branch times, all eight draws, and all paired conditions together. Keep training-seed results separate. A single BC policy is one reference weight setting, not three independent training replicas. If some prefix stratum is small, report its size and the resulting uncertainty; do not change branch times after seeing treatment outcomes.
 
@@ -48,4 +48,22 @@ These are interpretation rules, not reward thresholds for stopping or filtering 
 
 Reuse the pinned environment, released assets, and immutable v11 trained checkpoints. New diagnostic code needs its own versioned bundle and receipt; do not replace v11 training provenance. Save persistent outputs in a new named subdirectory under `/storage/ice-shared/cs8803dml/yluo432-drl-dppo`; environments and package caches remain node-local.
 
-Use one NVIDIA GPU, 16 CPUs, and 64 GiB initially. Run a small replay/sampler/loading smoke, then use measured continuation throughput to size the allocation for the frozen experiment. The 39-condition matrix is the fixed scientific scope; no new training is part of this protocol. Runtime is not yet measured and no completion date is implied.
+Preparation requests one NVIDIA GPU, 16 CPUs, 64 GiB, and a one-hour limit. It verifies loading and sampler parity for all 13 weight settings, builds the reference bank, checks every prefix observation and reward during replay, runs a full-horizon engineering continuation, and performs the common-state denoising probe. Its receipt records measured throughput and a per-weight runtime projection.
+
+The dependent array contains 13 tasks, one weight setting per task, each running all three samplers. Each requests one NVIDIA GPU, 16 CPUs, 64 GiB, and a two-hour limit; at most two tasks run concurrently. The array has an `afterok` dependency on preparation and is configured to cancel if that dependency fails. It was queued together with preparation so no manual launch is needed after the checks pass. These allocation limits are ceilings, not measured runtime estimates. No new training is part of this protocol.
+
+## Implementation and submission record
+
+Entry point: `scripts/square_crossover.py`; array wrapper: `scripts/ice_square_crossover.sh`. Local validation in `checks/square_crossover.py` passed BC/learned checkpoint tensor checks, parity against the existing evaluator, fixed-weight covariance swaps, seeded sampling repeatability, rejection of a deliberately mismatched replay, continuation horizon/reward accounting, autoreset terminal observations, and empty-stratum handling. All 13 dispatch mappings and rejection of an invalid array index passed. Live simulator replay remains part of the preparation job.
+
+Before submission, all 26 input checkpoint entries, the normalization, and the resolved template configuration were hash-verified on ICE. The v12 bundle's controlled policy, covariance helper, episode metrics, and transitive dependency constraints are byte-identical to v11. The BC and six iteration-zero checkpoints are included in the denoising probe; duplicate initial weights are checked against BC and are not counted as independent replications.
+
+- Source bundle SHA256: `e9161930bbb4deb522ad9b1a88aec76f62ccf2bfc698b459ad5f13dcb35bf6b1`.
+- Input manifest SHA256: `fd025787dc177abcaaafad0adb41407c653276cf4e1c95a767948702a3413c07`.
+- Array wrapper SHA256: `cc4cb864cab06ce46ea9df065931505a939c1f631bd8250a11b0d6a876fbb577`.
+
+Persistent campaign root: `/storage/ice-shared/cs8803dml/yluo432-drl-dppo/square-crossover-v12`. Preparation writes `log/preparation`; array tasks write `log/weights/task-0` through `task-12`. The local `checks/results/square-crossover-v12/` retains the manifest, immutable source archive, and submission receipt; the scheduler registry is `checks/results/cluster-jobs.json`.
+
+Task 0 uses BC. Tasks 1–4 use seed 0, tasks 5–8 seed 1, and tasks 9–12 seed 2. Within each seed: correlated checkpoint 10, correlated checkpoint 30, permuted checkpoint 10, permuted checkpoint 30. Each scientific receipt requires the exact preparation bank, manifest, and source-bundle hashes and verifies that actor weights remain unchanged through all sampler conditions.
+
+At the initial post-submission queue check, preparation was pending with reason `QOSGrpGRES`; the array was pending its preparation dependency. Slurm did not publish a start estimate. These are queue states, not experiment failures.

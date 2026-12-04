@@ -24,7 +24,7 @@ The [mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) finds lower early ph
 | [Can learning and KL analysis](docs/CAN_PILOT_ANALYSIS.md) | Evidence behind the current conclusions |
 | [Square and audit protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) | Current experiment settings and measurements |
 | [Square mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) | Three-seed exploration, behavior, covariance geometry, and PPO evidence |
-| [Covariance crossover protocol](docs/SQUARE_CROSSOVER_PROTOCOL.md) | Prepared next frozen-policy experiment; not yet run |
+| [Covariance crossover protocol](docs/SQUARE_CROSSOVER_PROTOCOL.md) | Submitted frozen-policy experiment, checks, conditions, and job records |
 | [Controlled Can protocol](docs/CONTROLLED_PILOT.md) | Completed four-arm pilot design |
 | [Research notes](docs/RESEARCH_NOTES.md) | Literature review, mathematical details, and earlier decisions |
 | [Environment notes](environment/README.md) | Dependency versions, simulator setup, and evaluation conventions |
