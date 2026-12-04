@@ -1,6 +1,6 @@
 # Result inventory
 
-These are compact artifacts from the completed Can study and seed-0 Square screen. Every learning arm currently has one training seed. Episode intervals describe evaluation of a fixed policy; they do not measure variation across training seeds.
+These are compact artifacts from the completed Can study and seed-0 Square screen. Can has one completed training seed per arm; Square now has two, with seed 2 being recovered after infrastructure failures. Episode intervals describe evaluation of a fixed policy; they do not measure variation across training seeds.
 
 | Location | Contents |
 | --- | --- |
@@ -9,6 +9,7 @@ These are compact artifacts from the completed Can study and seed-0 Square scree
 | `controlled-analysis/policy-differences.json` | Checkpoint hashes and common-state/common-noise policy comparisons |
 | `controlled-analysis/common-noise-actions.npz` | Arrays used in the functional policy comparison |
 | `controlled-analysis/learning-and-kl.png` and `.pdf` | Learning and KL figures |
+| `square-screen/replication-progress.json` | Per-seed results for the two completed Square seeds and equal-weight descriptive averages |
 | `square-screen/analysis.json` | Completed Can/Square checkpoint audits, paired episode comparisons, Square curves, and endpoint KL summaries |
 | `frozen-summary/` | Frozen-policy summary exports with source hashes; cluster output paths removed, numerical findings unchanged |
 

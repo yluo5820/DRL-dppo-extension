@@ -1,6 +1,6 @@
 # DPPO research plan
 
-Updated December 3, 2026. This project studies how diffusion policies should be adapted for reinforcement learning, using DPPO as the starting point. The plan brings together the overall research goals, completed findings, current experiments, and examples of other potential directions. **Yiran’s current focus is the correlated-noise exploration study.**
+Updated December 4, 2026. This project studies how diffusion policies should be adapted for reinforcement learning, using DPPO as the starting point. The plan brings together the overall research goals, completed findings, current experiments, and examples of other potential directions. **Yiran’s current focus is the correlated-noise exploration study.**
 
 The course goal is to reproduce DPPO fine-tuning, make a motivated modification, and explain its effects. A well-supported negative result is a valid outcome. The project prioritizes a clear RL question and discriminating experiments over a large benchmark sweep.
 
@@ -76,6 +76,22 @@ The richer Can audit gives 490/500 successes for correlation and 491/500 for str
 
 The [screening results](../checks/results/square-screen/analysis.json) include checkpoint summaries, paired comparisons, learning curves, and KL summaries. Every method currently has one training seed; episode-level intervals describe those fixed policies.
 
+## Replication progress
+
+All five training-seed-1 campaigns completed, including the 500-episode checkpoint audits. Final Square success is:
+
+| Method | Seed 0 | Seed 1 | Mean over completed seeds |
+| --- | ---: | ---: | ---: |
+| Original DPPO | 75.6% | 74.0% | 74.8% |
+| Controlled iid | 74.0% | 70.8% | 72.4% |
+| Correlated noise | 74.6% | 74.4% | 74.5% |
+| Permuted correlation | 77.4% | 78.6% | 78.0% |
+| Stronger iid | 73.2% | 79.6% | 76.4% |
+
+The permutation beats natural ordering in both completed seeds. Correlation's small seed-0 lead over stronger iid reverses in seed 1. The current evidence therefore does not support a performance benefit from natural temporal ordering. The seed-1 permutation also has a substantial KL spike, so large updates are not unique to the correlated arm. See [the replication summary](../checks/results/square-screen/replication-progress.json) for per-seed metrics; these two completed seeds are not the final three-seed result.
+
+Seed 2 was interrupted by infrastructure failures. Original DPPO finished training and checkpoint verification, but evaluation could not create its output directory because of a scratch file quota. IID could not save its final checkpoint; the other three tasks failed before training began. Recovery array **7537507** evaluates the intact original-DPPO checkpoints and reruns the four remaining methods with the same source, settings, and seed. Recovery outputs use a separate writable filesystem, while all original records are preserved.
+
 ## Planned next experiments
 
 1. **Replicate all five Square methods with seeds 1 and 2.** Reuse the exact v11 source, released BC checkpoint, 31-iteration / 2.16M-interaction budget, and 201-iteration scheduler. Keep rho 0.1, the existing permutation, and Square’s calibrated iid amplitude 1.1 fixed. Including original DPPO and controlled iid gives a three-seed reference for the modification comparisons.
@@ -83,7 +99,7 @@ The [screening results](../checks/results/square-screen/analysis.json) include c
 3. **Resolve optimization explanations where useful.** Use end-of-update KL tails and learned-policy dispersion first. If drift remains a plausible explanation, compare action changes on shared observations and run a targeted KL-calibrated ablation.
 4. **Complete the paper-to-run comparison.** Map the released Can and Square settings to the corresponding published DPPO curves and compare behavior at matched interaction budgets. Keep the full Can replication, short Square screen, and multi-seed modification study distinct in the report.
 
-Each replication retains the 200-episode final evaluation and 500 paired episodes at checkpoints 10, 20, and 30, with the same evaluation seeds as seed 0. Array **7525344** is submitted for the ten additional training runs, capped at two concurrent GPUs. Exact settings and execution records are in [the Square and audit protocol](SQUARE_AND_AUDIT_PROTOCOL.md).
+Each replication retains the 200-episode final evaluation and 500 paired episodes at checkpoints 10, 20, and 30, with the same evaluation seeds as seed 0. Array **7525344** completed seed 1; seed 2 is being recovered through array **7537507**, with at most two concurrent GPUs. Exact settings and execution records are in [the Square and audit protocol](SQUARE_AND_AUDIT_PROTOCOL.md).
 
 Run technically valid experiments through unfavorable or inconclusive performance. Calibration quality is recorded rather than used to select favorable results. Long full-budget Can repeats and broad rho sweeps are lower priorities.
 
