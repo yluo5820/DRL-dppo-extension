@@ -1,0 +1,237 @@
+{
+  "observed_utc": "2026-12-05T11:28:15.531667+00:00",
+  "status": "partial",
+  "preparation": "passed",
+  "completed_runs": 4,
+  "planned_runs": 6,
+  "runs": [
+    {
+      "seed": 0,
+      "arm": "correlated",
+      "status": "passed",
+      "last_recorded_iteration": 30,
+      "current_stage": null,
+      "completed_actor_rounds": 26,
+      "mean_control_kl": 0.04427369590848684,
+      "mean_guard_holdout_kl": 0.039031476248055696,
+      "mean_shared_iid_drift": 0.02404741564980493,
+      "actor_proposals": 2210,
+      "budget_limited_rounds": 18,
+      "audits": {
+        "10": {
+          "episodes": 500,
+          "successful_episodes": 233,
+          "success_rate": 0.466,
+          "mean_episode_return": 77.888,
+          "mean_success_time_capped_steps": 324.752
+        },
+        "20": {
+          "episodes": 500,
+          "successful_episodes": 298,
+          "success_rate": 0.596,
+          "mean_episode_return": 113.876,
+          "mean_success_time_capped_steps": 289.52
+        },
+        "30": {
+          "episodes": 500,
+          "successful_episodes": 350,
+          "success_rate": 0.7,
+          "mean_episode_return": 135.558,
+          "mean_success_time_capped_steps": 268.36
+        }
+      }
+    },
+    {
+      "seed": 0,
+      "arm": "permuted",
+      "status": "passed",
+      "last_recorded_iteration": 30,
+      "current_stage": null,
+      "completed_actor_rounds": 26,
+      "mean_control_kl": 0.043428707867860794,
+      "mean_guard_holdout_kl": 0.05892948215254224,
+      "mean_shared_iid_drift": 0.03107691678003623,
+      "actor_proposals": 3084,
+      "budget_limited_rounds": 12,
+      "audits": {
+        "10": {
+          "episodes": 500,
+          "successful_episodes": 231,
+          "success_rate": 0.462,
+          "mean_episode_return": 81.884,
+          "mean_success_time_capped_steps": 320.696
+        },
+        "20": {
+          "episodes": 500,
+          "successful_episodes": 306,
+          "success_rate": 0.612,
+          "mean_episode_return": 113.98,
+          "mean_success_time_capped_steps": 289.416
+        },
+        "30": {
+          "episodes": 500,
+          "successful_episodes": 350,
+          "success_rate": 0.7,
+          "mean_episode_return": 138.848,
+          "mean_success_time_capped_steps": 264.568
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "arm": "correlated",
+      "status": "passed",
+      "last_recorded_iteration": 30,
+      "current_stage": null,
+      "completed_actor_rounds": 26,
+      "mean_control_kl": 0.048256700356992394,
+      "mean_guard_holdout_kl": 0.04347732451816018,
+      "mean_shared_iid_drift": 0.01845263668264334,
+      "actor_proposals": 1256,
+      "budget_limited_rounds": 22,
+      "audits": {
+        "10": {
+          "episodes": 500,
+          "successful_episodes": 220,
+          "success_rate": 0.44,
+          "mean_episode_return": 74.414,
+          "mean_success_time_capped_steps": 328.016
+        },
+        "20": {
+          "episodes": 500,
+          "successful_episodes": 247,
+          "success_rate": 0.494,
+          "mean_episode_return": 89.274,
+          "mean_success_time_capped_steps": 313.416
+        },
+        "30": {
+          "episodes": 500,
+          "successful_episodes": 303,
+          "success_rate": 0.606,
+          "mean_episode_return": 111.6,
+          "mean_success_time_capped_steps": 291.872
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "arm": "permuted",
+      "status": "passed",
+      "last_recorded_iteration": 30,
+      "current_stage": null,
+      "completed_actor_rounds": 26,
+      "mean_control_kl": 0.045476933797964685,
+      "mean_guard_holdout_kl": 0.06174048064992978,
+      "mean_shared_iid_drift": 0.020660864905669138,
+      "actor_proposals": 2241,
+      "budget_limited_rounds": 17,
+      "audits": {
+        "10": {
+          "episodes": 500,
+          "successful_episodes": 234,
+          "success_rate": 0.468,
+          "mean_episode_return": 81.372,
+          "mean_success_time_capped_steps": 321.312
+        },
+        "20": {
+          "episodes": 500,
+          "successful_episodes": 292,
+          "success_rate": 0.584,
+          "mean_episode_return": 108.408,
+          "mean_success_time_capped_steps": 294.752
+        },
+        "30": {
+          "episodes": 500,
+          "successful_episodes": 339,
+          "success_rate": 0.678,
+          "mean_episode_return": 129.284,
+          "mean_success_time_capped_steps": 274.568
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "arm": "correlated",
+      "status": "running",
+      "last_recorded_iteration": 28,
+      "current_stage": "training",
+      "completed_actor_rounds": 25,
+      "mean_control_kl": 0.04278697200119495,
+      "mean_guard_holdout_kl": 0.05971650503575802,
+      "mean_shared_iid_drift": 0.0269101545214653,
+      "actor_proposals": 2324,
+      "budget_limited_rounds": 15
+    },
+    {
+      "seed": 2,
+      "arm": "permuted",
+      "status": "running",
+      "last_recorded_iteration": 6,
+      "current_stage": "training",
+      "completed_actor_rounds": 5,
+      "mean_control_kl": 0.048438937216997144,
+      "mean_guard_holdout_kl": 0.08352989926934243,
+      "mean_shared_iid_drift": 0.027156940102577208,
+      "actor_proposals": 467,
+      "budget_limited_rounds": 4
+    }
+  ],
+  "scheduler": {
+    "7560735": {
+      "state": "COMPLETED",
+      "elapsed": "00:07:18",
+      "start_eastern": "2026-12-05T01:03:15",
+      "end_eastern": "2026-12-05T01:10:33",
+      "exit_code": "0:0"
+    },
+    "7560736_0": {
+      "state": "COMPLETED",
+      "elapsed": "02:02:49",
+      "start_eastern": "2026-12-05T01:10:55",
+      "end_eastern": "2026-12-05T03:13:44",
+      "exit_code": "0:0"
+    },
+    "7560736_1": {
+      "state": "COMPLETED",
+      "elapsed": "02:05:17",
+      "start_eastern": "2026-12-05T01:56:23",
+      "end_eastern": "2026-12-05T04:01:40",
+      "exit_code": "0:0"
+    },
+    "7560736_2": {
+      "state": "COMPLETED",
+      "elapsed": "02:03:53",
+      "start_eastern": "2026-12-05T03:14:07",
+      "end_eastern": "2026-12-05T05:18:00",
+      "exit_code": "0:0"
+    },
+    "7560736_3": {
+      "state": "COMPLETED",
+      "elapsed": "02:04:30",
+      "start_eastern": "2026-12-05T04:01:45",
+      "end_eastern": "2026-12-05T06:06:15",
+      "exit_code": "0:0"
+    },
+    "7560736_4": {
+      "state": "RUNNING",
+      "elapsed": "01:09:54",
+      "start_eastern": "2026-12-05T05:18:21",
+      "end_eastern": "Unknown",
+      "exit_code": "0:0"
+    },
+    "7560736_5": {
+      "state": "RUNNING",
+      "elapsed": "00:21:54",
+      "start_eastern": "2026-12-05T06:06:21",
+      "end_eastern": "Unknown",
+      "exit_code": "0:0"
+    }
+  },
+  "median_completed_runtime_seconds": 7451.5,
+  "estimated_completion_eastern": {
+    "7560736_4": "2026-12-05T07:22:32.500000-05:00",
+    "7560736_5": "2026-12-05T08:10:32.500000-05:00"
+  },
+  "eta_basis": "Median wall time of four completed same-campaign V100 tasks; not a scheduler guarantee.",
+  "interpretation": "Only seeds 0 and 1 are complete. The control-bank cap passes. Their capped final success is lower than the corresponding v11 runs; full three-seed analysis remains pending."
+}

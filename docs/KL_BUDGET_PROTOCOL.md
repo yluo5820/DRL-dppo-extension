@@ -93,3 +93,18 @@ Before submission, all eight referenced input files and the transferred archive,
 At the post-submission check, preparation was **pending `QOSGrpGRES`** and the six-run array was **pending `Dependency`**. Neither had a scheduler start estimate. Local model/configuration/dispatch checks have passed; Linux simulator smokes remain queued in preparation. A queued dependency does not mean those checks or the scientific runs have completed.
 
 The [public submission summary](../checks/results/square-screen/kl-budget-setup/submission.json) records identifiers and provenance. Full commands, immutable archive, manifest, and receipts are kept locally in `checks/results/square-kl-budget-v13/`; the scheduler registry is `checks/results/cluster-jobs.json`. Remote outputs are `log/preparation` and `log/seed-{0,1,2}-{correlated,permuted}` under the campaign root above.
+
+## Progress — December 5, 2026, 06:28 EST
+
+Preparation **7560735** passed both simulator smokes, budget verification, checkpoint reload, and shared-state replay checks in 7m18s. Array tasks **0–3** completed successfully, covering seeds 0 and 1 for both arms. All four runs passed training verification, the 200-episode evaluation, 500-episode audits at checkpoints 10/20/30, and all 1,920 continuations per run. Both seed-2 tasks remain running, with last recorded training iterations 28 and 6 for natural/permuted, respectively.
+
+| Training seed | Natural, KL cap | Permuted, KL cap | Natural, original v11 | Permuted, original v11 |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 70.0% | 70.0% | 74.6% | 77.4% |
+| 1 | 60.6% | 67.8% | 74.4% | 78.6% |
+
+These are checkpoint-30 success rates on the same 500-episode audit cohort. Only two seeds are complete. The cap lowers performance relative to the corresponding v11 runs so far; permutation ties in seed 0 and leads in seed 1. No full three-seed conclusion is available.
+
+Every completed control-bank update satisfies the 0.05 cap, and all critic minibatches were retained. Mean control KL is about 0.043–0.048 across these four runs. The guard permits 1,256–3,084 actor proposals per run out of the original 5,200 actor minibatches. Monitoring outside the enforcement bank remains important: permuted runs have mean guard-holdout KL around 0.059–0.062, above the numerical cap, which is explicitly an empirical control-bank constraint rather than a global guarantee.
+
+Completed tasks took 2h02m49s–2h05m17s. Their median duration projects seed-2 completion around **07:23 EST for natural** and **08:11 EST for permuted**, including remaining audits and continuations. These are throughput estimates, not scheduler guarantees. The [partial numerical snapshot](../checks/results/square-screen/kl-budget-setup/progress.json) records all current stages, validation summaries, and the estimate basis.
