@@ -150,4 +150,53 @@ The new frozen continuations again show little direct sampler effect: permuted m
 
 ## Implication for the research plan
 
-Retain this negative ablation and its enforcement/generalization distinction in the report. The completed evidence supports a coupled exploration-and-optimization mechanism study; it does not establish a reliable temporal-correlation improvement or explain the small permutation lead causally. Further analysis should distinguish adaptation lost through fewer actor steps from differences in update geometry, using the saved diagnostics. Complete the paper-to-run baseline comparison and synthesis before expanding a threshold sweep. PPO ratio normalization remains a separate complementary direction. No additional training has been submitted.
+Retain this negative ablation and its enforcement/generalization distinction in the report. The completed evidence supports a coupled exploration-and-optimization mechanism study; it does not establish a reliable temporal-correlation improvement or explain the small permutation lead causally. The follow-up analysis below bounds what the saved diagnostics can explain. The main correlated-noise question is ready for synthesis; causal attribution of the small permutation gap is not a requirement for completing the study. No additional training has been submitted.
+
+## Actor-update analysis — December 5, 2026
+
+The [reproducible analysis](../scripts/analyze_kl_update_counts.py) links the verified per-round proposal counts to all three paired checkpoint audits and the common-input BC drift. Its [numerical artifact](../checks/results/square-screen/kl-budget/update-count-analysis.json) records source hashes, every run, phase summaries, and leave-one-run-out sensitivity. No new simulator interactions were required.
+
+**Fewer actor updates are a plausible contributor, but the saved runs do not identify how much of the performance drop they caused.** The guard chooses when to stop based on the policy update and visited states. Those same quantities affect performance, so step count is an outcome of training rather than a separately randomized treatment.
+
+| Run | Actor proposals retained | Final success | Change from own uncapped run | Change in final common-input BC drift |
+| --- | ---: | ---: | ---: | ---: |
+| Natural, seed 0 | 2,210 / 5,200 (42.5%) | 70.0% | −4.6 pp | −47.5% |
+| Permuted, seed 0 | 3,084 / 5,200 (59.3%) | 70.0% | −7.4 pp | +4.3% |
+| Natural, seed 1 | 1,256 / 5,200 (24.2%) | 60.6% | −13.8 pp | −27.9% |
+| Permuted, seed 1 | 2,241 / 5,200 (43.1%) | 67.8% | −10.8 pp | −47.0% |
+| Natural, seed 2 | 2,524 / 5,200 (48.5%) | 68.0% | −10.2 pp | −3.3% |
+| Permuted, seed 2 | 1,935 / 5,200 (37.2%) | 66.8% | −9.4 pp | −50.0% |
+
+Across these six arm/seed observations, proposal count correlates with final success at **r = 0.86**. For the more relevant change from each run's uncapped control, the association is **r = 0.59**. Removing natural seed 1, which has the fewest steps and largest loss, reduces the latter to **r = 0.13**. These are descriptive correlations across three paired seeds; there are too few independent training replications for a reliable mediation estimate or a claim that a particular percentage of the loss is explained. We do not fit a causal regression or pool checkpoints as independent runs.
+
+The clearest supporting example is natural seed 1: it retains only **126 of 1,800** actor proposals between checkpoints 10 and 20. Success rises from 44.0% to 49.4%, versus 50.0% to 64.8% in its uncapped counterpart. But counts do not determine the ordering: natural seed 2 retains more steps than natural seed 0 and still finishes lower; permuted seed 0 retains 874 more steps than natural seed 0 yet ties its final success. Fractional terminal steps do not explain the large count reduction: subtracting their missing fractions changes each run's count by only 2.1–7.5. A sum of fractions is not a measure of effective optimization because gradients and Adam state differ.
+
+### The restriction starts early
+
+Five of six runs hit the guard on their very first actor proposal; the remaining run stops after four. Thus their first learning rounds retain 1–4 proposals instead of 200. Across all six runs:
+
+| Training phase | Actor proposals retained in phase | Mean capped success at phase end | Mean uncapped success | Difference |
+| --- | ---: | ---: | ---: | ---: |
+| Before checkpoint 10 | 32.9% | 46.80% | 54.97% | −8.17 pp |
+| Checkpoints 10–20 | 38.2% | 57.83% | 64.43% | −6.60 pp |
+| Checkpoints 20–30 | 55.3% | 67.20% | 76.57% | −9.37 pp |
+
+The loss is already visible at checkpoint 10. Later permission to take more steps does not consistently close it. The 0.05 threshold came from the median **end-of-update** KL, but enforcing it after every proposal and stopping at the first crossing also constrains the **path** through the update. A median endpoint threshold is therefore not necessarily a mild intervention. We did not save every uncapped intermediate KL, so we cannot determine how often uncapped runs would have crossed and subsequently returned below the threshold.
+
+Final departure from BC is also an incomplete explanation. Its association with the success change is only **r = 0.085**, with unstable leave-one-run-out signs. Permuted seed 0 moves 4.3% farther from BC under the cap while losing 7.4 success points. Natural seed 0 nearly halves its departure but has the smallest loss. The earlier 28–29% reductions are averages over seeds, not a result that holds uniformly for every run. A scalar distance does not encode whether the policy changed in useful directions.
+
+![Actor-count association and per-round timing](../checks/results/square-screen/kl-budget/update-count.png)
+
+### One bounded optional control
+
+If a stronger statement about the KL failure is wanted, run **one fixed actor-count control**: natural and permuted correlation, three seeds each, **85 full actor steps per learning round**, with no KL stopping or fractional backtracking. Keep the original actor learning-rate schedule, all 200 critic minibatches and minibatch permutations, warmup, rollout budget, initialization, and evaluation protocol. This yields 2,210 actor steps per run versus 5,200 uncapped. The value 85 is the rounded pooled v13 count per actor round (84.9359), selected from counts rather than rewards. Disable the legacy approximate-KL early stop as in v13; log exact KL without using it to stop updates. The intervention is an externally fixed amount of actor work.
+
+Use all six valid runs at the existing 2.16M-interaction budget, with checkpoint-10/20/30 paired audits and the shared drift probe. Existing v11/v13 policies supply the 200-step and adaptive-cap references. Another large frozen-continuation sweep is unnecessary for this count question. Primary outcomes are the per-seed and mean final-success changes against both references; return and curve area are secondary. This is a prospective proposal only: it is **not implemented or submitted**.
+
+The experiment approximately matches the pooled total count, not each run's adaptive timing or achieved KL. It tests whether a fixed reduction in actor work can reproduce a substantial loss; it does not identify a mediation percentage for v13. Replaying each capped run's exact count/fraction schedule with the same initialization and random draws would tend to reproduce the same trajectory and would not provide an independent counterfactual.
+
+- If fixed-count runs lose roughly as much as capped runs, reduced actor work is sufficient to produce a similar degradation under this schedule; that supports, without proving, an update-budget explanation.
+- If they remain close to uncapped performance, reduced total count alone does not reproduce the cap's harm. Adaptive timing, partial steps, update geometry, and resulting state visitation remain relevant.
+- If results vary by seed or lie between those cases, record the attribution as unresolved.
+
+There is no reward target that must be reached to finish. **Stop this mechanism branch after that one six-run control if it is chosen, regardless of outcome.** Do not turn it into an epoch, learning-rate, or KL-threshold sweep. The main correlated-noise conclusion is already supportable without it; the default next work is the baseline comparison and report.

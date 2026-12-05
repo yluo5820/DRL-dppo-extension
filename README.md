@@ -2,7 +2,7 @@
 
 A course project reproducing [Diffusion Policy Policy Optimization](https://arxiv.org/abs/2409.00588) and testing whether temporal structure in diffusion noise makes exploration more useful for reinforcement learning.
 
-**Start with [the research plan](docs/RESEARCH_PLAN.md).** It covers the overall project goals, findings so far, Yiran’s planned experiments, and examples of potential future directions. The current focus is correlated-noise exploration; PPO ratio normalization is one complementary question.
+**Start with [the research plan](docs/RESEARCH_PLAN.md).** It covers the overall project goals, findings, explicit stopping point, and examples of future directions. The correlated-noise investigation is in the conclusion and write-up phase; PPO ratio normalization remains a separate potential project.
 
 ## Current findings and work
 
@@ -15,6 +15,8 @@ The paired Can audits and all three seeds of the five-arm Square study have comp
 The [mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) finds lower early physical spread under permutation and no consistent explanation from average PPO update size. The subsequent [frozen crossover](docs/SQUARE_CROSSOVER_PROTOCOL.md#completed-results--december-4-2026) completed all 12,480 continuations on December 4. At fixed weights and common starting states, permuted noise changes acquisition success by only +0.78 / +0.07 percentage points at steps 80 / 200, with paired intervals including zero and no clear advantage over stronger iid. Permuted-trained final policies have 15.6% more mean cumulative drift from BC under a shared metric. The six-run KL-budget follow-up also completed: mean natural/permuted success falls to **66.20% / 68.20%**, versus 75.73% / 77.40% uncapped. The cap reduces actor steps and common-input drift, while the small average permutation lead remains uncertain. See the [completed KL-budget report](docs/KL_BUDGET_PROTOCOL.md#completed-results--december-5-2026).
 
 ![Can learning curves and conditional KL diagnostics](checks/results/controlled-analysis/learning-and-kl.png)
+
+The [actor-update analysis](docs/KL_BUDGET_PROTOCOL.md#actor-update-analysis--december-5-2026) finds that fewer updates plausibly contribute to the KL-cap losses, but do not establish their cause. Five of six runs stop after their first actor proposal in the first learning round. Count correlates with final success, while its relationship to the loss against each uncapped control is sensitive to one run. The central claim assessment is ready to close: no consistent natural-correlation benefit beyond stronger iid has been demonstrated in the tested regime. Remaining work is the paper-to-run comparison and report. One fixed actor-count control is optional, documented, and not submitted.
 
 ## Reading map
 

@@ -1,8 +1,20 @@
 # DPPO research plan
 
-Updated December 5, 2026. This project studies how diffusion policies should be adapted for reinforcement learning, using DPPO as the starting point. The plan brings together the overall research goals, completed findings, current experiments, and examples of other potential directions. **Yiran’s current focus is the correlated-noise exploration study.**
+Updated December 5, 2026. This project studies how diffusion policies should be adapted for reinforcement learning, using DPPO as the starting point. The plan brings together the overall research goals, completed findings, current experiments, and examples of other potential directions. **Yiran’s correlated-noise investigation is now in the conclusion and write-up phase.**
 
 The course goal is to reproduce DPPO fine-tuning, make a motivated modification, and explain its effects. A well-supported negative result is a valid outcome. The project prioritizes a clear RL question and discriminating experiments over a large benchmark sweep.
+
+## Concrete question, current answer, and stopping point
+
+The operational question is: **At a fixed environment-interaction budget, does correlating denoising noise across the four executed action positions make DPPO exploration more useful than simply increasing independent noise, and does preserving the natural temporal order help?** This bounds the broader motivation below. We are not trying to find a winning correlation setting, quantify all randomness in a diffusion policy, or explain every small seed-dependent score difference.
+
+The current answer is a scoped negative result: **in the tested Can pilot and three-seed Square regime, natural within-chunk correlation has not demonstrated a consistent benefit beyond physically calibrated stronger iid noise.** Square retains substantial task headroom. On Square, the final-success difference is only +0.07 percentage points on average, while return and learning-curve area favor stronger iid. Frozen sampler swaps on the shared reference-state bank also show no clear direct benefit. The controls do not prove equivalence or exclude smaller benefits, other states, tasks, horizons, correlation strengths, or coupling between separate decisions.
+
+There are positive findings to explain: equal injected variance does not imply equal physical exploration; the modification changes actions and learned policies despite similar success; more spread does not guarantee more task success; and changing covariance changes both sampling and PPO gradient weighting. The permutation has a modest, uncertain average lead, whose causal explanation is not established. The tested local KL cap reduced performance and actor work; it did not cleanly equalize all optimization effects.
+
+**The evidence is sufficient to close the central claim assessment.** The remaining required work is to finish the paper-to-run baseline comparison and assemble the report. A fully causal explanation of permutation's small lead is outside the completion criterion. There is no performance threshold or required positive result. Broader parameter sweeps, extra tasks, and the fallback directions below are future projects rather than prerequisites for finishing this one.
+
+One optional final six-run actor-count control could clarify the KL side experiment. Its fixed design and outcome-dependent interpretations are recorded in the [KL-budget report](KL_BUDGET_PROTOCOL.md#one-bounded-optional-control). It is not launched, and the correlated-noise conclusion does not depend on running it. If chosen, finish that one control and close the mechanism branch even if the result remains mixed.
 
 ## Overall plan
 
@@ -10,7 +22,7 @@ The course goal is to reproduce DPPO fine-tuning, make a motivated modification,
 2. **Analyze the mechanism.** Trace how randomness in denoising changes action distributions, physical exploration, task behavior, and PPO updates. Use those measurements to distinguish competing explanations for learning results.
 3. **Test motivated modifications.** Start with temporal noise structure, compare against controls that separate structure from strength, and explain both improvements and failures. Other method questions can build on the same baseline and evaluation framework.
 
-The initial experimental scope is state-observation MLP policies on Can and Square. All five Square methods have completed training seeds 0, 1, and 2, the frozen covariance crossover has completed, and all six KL-budget follow-ups finished December 5 at **08:11 EST**. The priority is now to synthesize the mechanism results and complete the paper-to-run comparison. Broader benchmarks and complete BC pretraining are later extensions.
+The initial experimental scope is state-observation MLP policies on Can and Square. All five Square methods have completed training seeds 0, 1, and 2, the frozen covariance crossover has completed, and all six KL-budget follow-ups finished December 5 at **08:11 EST**. The actor-count follow-up analysis is also complete. The priority is now to synthesize the mechanism results and complete the paper-to-run comparison. Broader benchmarks and complete BC pretraining are later extensions.
 
 ## Current direction and hypothesis
 
@@ -121,13 +133,15 @@ The constraint works on its enforcement bank, with mean KL about 0.045 for both 
 
 The new continuation tests again show no clear direct sampler advantage: swapping natural for permuted noise changes success by −0.26 / +0.28 points at branch steps 80 / 200, with paired intervals including zero. See [the complete KL-budget report](KL_BUDGET_PROTOCOL.md#completed-results--december-5-2026) and [numerical analysis](../checks/results/square-screen/kl-budget/analysis.json). No additional training has been submitted.
 
+The saved-run actor-count analysis finds a descriptive correlation of **0.86** between retained updates and final success, but only **0.59** with change from each run's own uncapped baseline; removing the worst natural run reduces the latter to **0.13**. Five of six runs stop on the first proposal of their first actor-learning round. Mean success is already 8.17 points below uncapped at checkpoint 10. This supports restricted adaptation as a plausible contributor, but the guard chooses counts from policy behavior, so counts are not an independent causal intervention. Final distance from BC also fails to order the losses. See [the detailed analysis](KL_BUDGET_PROTOCOL.md#actor-update-analysis--december-5-2026) and [numerical evidence](../checks/results/square-screen/kl-budget/update-count-analysis.json).
+
 ## Next steps
 
 The [completed mechanism analysis](SQUARE_MECHANISM_ANALYSIS.md) finds 12–20% lower mean early physical spread under permutation, despite its higher average final score. Its full trajectories are usually smoother, but its injected noise is rougher and its final-policy first actions are not smoother on common states. Smaller average PPO drift also fails to explain all seeds. Crucially, all 7,200 saved short exploration branches have zero reward: their dispersion cannot establish usefulness near task completion.
 
-1. **Synthesize the completed mechanism evidence.** Separate injected noise statistics, physical exploration, direct frozen-sampler effects, learned policy quality, and optimization changes. Analyze how accepted actor steps and drift outside the control bank relate to the KL-budget losses, without treating six runs as proof of a causal mechanism. Preserve the negative results and uncertainty in permutation's modest average lead.
-2. **Keep from-reset and common-state continuation evaluations together.** Their disagreement is informative: a higher from-reset score need not mean better continuation from states reached by a reference controller. Further training should answer a specific unresolved question; a broad correlation or KL-threshold sweep is lower priority. PPO ratio normalization remains a separate complementary direction, not an experiment already launched.
-3. **Complete the paper-to-run comparison.** Map the released Can and Square settings to the corresponding published DPPO curves and compare behavior at matched interaction budgets. Keep the full Can replication, short Square screen, and multi-seed modification study distinct in the report.
+1. **Complete the paper-to-run comparison.** Map the released Can and Square settings to the corresponding published DPPO curves and compare behavior at matched interaction budgets. State unresolved configuration or evaluation mismatches explicitly. Keep the full Can replication, short Square screen, and multi-seed modification study distinct; do not imply a complete reproduction of all paper results.
+2. **Assemble the final research narrative.** Present the motivation, intervention, strength/ordering controls, three-seed learning result, frozen crossover, and KL limitation. Separate established findings from plausible explanations. Keep from-reset and common-state results together, retain unfavorable seeds, and describe reference-state and training-seed limits. Completion means a reproducible claim with explicit scope, not a positive improvement.
+3. **Only if pursuing the KL side question, run one fixed actor-count control.** Use 85 full actor steps per learning round, no KL guard, both orderings and three seeds, preserving critic work and interaction budget. This tests whether less actor work is sufficient to reproduce the degradation. It is proposed only. Stop after those six valid runs regardless of which interpretation the results support; no follow-on sweep is required. The default next step is writing, not submission.
 
 Each replication retained the 200-episode final evaluation and 500 paired episodes at checkpoints 10, 20, and 30, with the same evaluation seeds as seed 0. Array **7525344** completed seed 1; array **7537507** completed seed-2 recovery. Those training runs and the subsequent frozen crossover are complete. Exact training settings and execution records are in [the Square and audit protocol](SQUARE_AND_AUDIT_PROTOCOL.md).
 
@@ -135,7 +149,7 @@ Run technically valid experiments through unfavorable or inconclusive performanc
 
 ## Examples of potential future directions
 
-These ideas were discussed but are not being pursued as separate methods in the current study. They are examples of how the broader project could develop, with possible starting experiments and relevant prior-work overlap. PPO ratio normalization remains the most immediate fallback or complementary analysis.
+These ideas were discussed but are not being pursued as separate methods in the current study. They are examples for a teammate's independent direction or a later project, with possible starting experiments and relevant prior-work overlap. PPO ratio normalization remains the closest fallback; a negative correlation result does not automatically trigger that project or postpone the current study's completion.
 
 | Direction | RL motivation and first useful experiment | Status and overlap |
 | --- | --- | --- |
