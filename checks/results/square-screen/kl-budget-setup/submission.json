@@ -1,0 +1,58 @@
+{
+  "submitted_utc": "2026-12-05T04:09:40.988247+00:00",
+  "source_commit": "6e0bc8ad91e1fe3ab7976704b098f669b261dd7f",
+  "source_bundle_sha256": "6a858fdf511215171047fe1fd7b1b7ec7b63da466ccbc0ca1da7110539d300a4",
+  "manifest_sha256": "28061064b560fcda877d612a8dddd18defaa7d4060a397b0b2962c85c0a186ba",
+  "array_wrapper_sha256": "22d672c1ac9067713ccdc503e2a25aa5793590b25ac3a3fb803aebcc2f74d7b6",
+  "preparation_job_id": 7560735,
+  "array_job_id": 7560736,
+  "budget": 0.05,
+  "training_runs": 6,
+  "total_training_primitive_interactions": 12960000,
+  "verified_input_files": 8,
+  "free_shared_storage_gib_at_submission": 206.560546875,
+  "submitted_eastern": "2026-12-04T23:09:40.988247-05:00",
+  "observed_utc": "2026-12-05T04:11:49.618809+00:00",
+  "jobs": {
+    "7560735": {
+      "state": "PENDING",
+      "reason": "QOSGrpGRES"
+    },
+    "7560736": {
+      "state": "PENDING",
+      "reason": "Dependency"
+    }
+  },
+  "scheduler_start_estimates": null,
+  "dependency": "afterok:7560735",
+  "kill_on_invalid_dependency": true,
+  "maximum_concurrent_tasks": 2,
+  "task_mapping": {
+    "0": {
+      "seed": 0,
+      "arm": "correlated"
+    },
+    "1": {
+      "seed": 0,
+      "arm": "permuted"
+    },
+    "2": {
+      "seed": 1,
+      "arm": "correlated"
+    },
+    "3": {
+      "seed": 1,
+      "arm": "permuted"
+    },
+    "4": {
+      "seed": 2,
+      "arm": "correlated"
+    },
+    "5": {
+      "seed": 2,
+      "arm": "permuted"
+    }
+  },
+  "local_validation": "passed",
+  "remote_simulator_validation": "pending preparation"
+}

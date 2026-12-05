@@ -35,6 +35,8 @@ Keep **all critic minibatches**, rollout interactions, and scheduled minibatch p
 
 All 156 original v11 actor-update rounds used the full 200 minibatches; the legacy early stop did not shorten those reference rounds. The local validation artifact records this check.
 
+The retained loss, clipping, and last-minibatch gradient summaries include minibatches whose actor step was skipped. Use the guard's proposal/fraction/skip records to describe actual actor optimization; the loss-call count continues to describe critic work.
+
 Nonfinite proposals/metrics, replay mismatches, input-integrity failures, or violations of the measured cap are technical failures. Low reward, no improvement, a nonbinding cap, or a monitor-bank KL above the control-bank cap are recorded outcomes and do not trigger tuning or removal of a run.
 
 ## Monitoring beyond the enforcement bank
@@ -78,4 +80,16 @@ Persistent root: `/storage/ice-shared/cs8803dml/yluo432-drl-dppo/square-kl-budge
 
 Preparation requests one NVIDIA GPU, 16 CPUs, 64 GiB, and one hour. The dependent six-task array requests one NVIDIA GPU, 16 CPUs, 64 GiB, and **six hours per task**, with **at most two concurrent tasks**. Task mapping is 0/1 = seed 0 natural/permuted, 2/3 = seed 1, 4/5 = seed 2. Requests are allocation ceilings, not runtime estimates.
 
-Record immutable source/manifest hashes, source commit, job IDs, and the observed queue states below after submission. A queued dependency does not mean simulator checks have passed.
+## Submission record — December 4, 2026, 23:09 EST
+
+The implementation and setup were pushed before submission in commit **`6e0bc8ad91e1fe3ab7976704b098f669b261dd7f`**. Preparation job **7560735** and scientific array **7560736**, tasks **0–5**, were submitted from that immutable source. Slurm confirms `afterok:7560735`, cancellation if the dependency fails, and a two-task concurrency limit.
+
+- Source archive SHA256: `6a858fdf511215171047fe1fd7b1b7ec7b63da466ccbc0ca1da7110539d300a4`.
+- Input manifest SHA256: `28061064b560fcda877d612a8dddd18defaa7d4060a397b0b2962c85c0a186ba`.
+- Array-wrapper SHA256: `22d672c1ac9067713ccdc503e2a25aa5793590b25ac3a3fb803aebcc2f74d7b6`.
+
+Before submission, all eight referenced input files and the transferred archive, wrappers, embedded budget-selection artifact, and source commit were hash-verified on ICE. The underlying covariance policy, noise helper, episode metrics, checkpoint auditor, crossover implementation, and dependency constraints are byte-identical to v12. Shared storage passed a flushed-write check and reported about **206.6 GiB free** at submission; that space is shared with the class.
+
+At the post-submission check, preparation was **pending `QOSGrpGRES`** and the six-run array was **pending `Dependency`**. Neither had a scheduler start estimate. Local model/configuration/dispatch checks have passed; Linux simulator smokes remain queued in preparation. A queued dependency does not mean those checks or the scientific runs have completed.
+
+The [public submission summary](../checks/results/square-screen/kl-budget-setup/submission.json) records identifiers and provenance. Full commands, immutable archive, manifest, and receipts are kept locally in `checks/results/square-kl-budget-v13/`; the scheduler registry is `checks/results/cluster-jobs.json`. Remote outputs are `log/preparation` and `log/seed-{0,1,2}-{correlated,permuted}` under the campaign root above.
