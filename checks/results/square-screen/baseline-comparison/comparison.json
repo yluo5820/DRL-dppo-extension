@@ -1,0 +1,435 @@
+{
+  "status": "passed",
+  "date": "2026-12-05",
+  "upstream_commit": "cc7234ad7ff39a8f32de3af903606723a16f0648",
+  "paper": {
+    "url": "https://arxiv.org/abs/2409.00588v3",
+    "pdf_sha256": "4b81907b0a8ea7118e4922720f2e7d269d5cf00d3725e44fc6d25f49d02413f3",
+    "figure": 5,
+    "page": 9,
+    "license": "CC BY 4.0",
+    "attribution": "Ren et al., Diffusion Policy Policy Optimization, arXiv:2409.00588v3. Figure 5 cropped and sampled for approximate curve comparison.",
+    "digitization": {
+      "render_long_side_pixels": 3600,
+      "crop_box": [
+        900,
+        2460,
+        1950,
+        2885
+      ],
+      "top_y": 70,
+      "bottom_y": 382,
+      "mask": "R>200, G<160, B<150, R-G>65; median red-line y in five neighboring columns",
+      "interpretation": "Rounded whole-percent readings for descriptive comparison only. Allow roughly 2 percentage points for reading/curve ambiguity; this is not a statistical interval. No original paper run arrays were available in the inspected pinned checkout."
+    }
+  },
+  "tasks": {
+    "can": {
+      "runs": [
+        {
+          "seed": 0,
+          "training_rollouts": 135,
+          "primitive_training_interactions": 8100000,
+          "checkpoint_name": "state_5000.pt",
+          "checkpoint_sha256": "61851045e6b516807826e3bda4270c9e4a086023f2dd85af00eadb59d9b98a1b",
+          "curve": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.67,
+              "eval_episode_reward": 76.58
+            },
+            {
+              "itr": 10,
+              "step": 540000,
+              "eval_success_rate": 0.865,
+              "eval_episode_reward": 135.025
+            },
+            {
+              "itr": 20,
+              "step": 1080000,
+              "eval_success_rate": 0.925,
+              "eval_episode_reward": 155.47
+            },
+            {
+              "itr": 30,
+              "step": 1620000,
+              "eval_success_rate": 0.98,
+              "eval_episode_reward": 168.34
+            },
+            {
+              "itr": 40,
+              "step": 2160000,
+              "eval_success_rate": 0.965,
+              "eval_episode_reward": 175.54
+            },
+            {
+              "itr": 50,
+              "step": 2700000,
+              "eval_success_rate": 0.98,
+              "eval_episode_reward": 180.02
+            },
+            {
+              "itr": 60,
+              "step": 3240000,
+              "eval_success_rate": 0.985,
+              "eval_episode_reward": 185.28
+            },
+            {
+              "itr": 70,
+              "step": 3780000,
+              "eval_success_rate": 0.995,
+              "eval_episode_reward": 190.565
+            },
+            {
+              "itr": 80,
+              "step": 4320000,
+              "eval_success_rate": 0.985,
+              "eval_episode_reward": 193.465
+            },
+            {
+              "itr": 90,
+              "step": 4860000,
+              "eval_success_rate": 1.0,
+              "eval_episode_reward": 198.0
+            },
+            {
+              "itr": 100,
+              "step": 5400000,
+              "eval_success_rate": 0.995,
+              "eval_episode_reward": 198.945
+            },
+            {
+              "itr": 110,
+              "step": 5940000,
+              "eval_success_rate": 0.995,
+              "eval_episode_reward": 196.735
+            },
+            {
+              "itr": 120,
+              "step": 6480000,
+              "eval_success_rate": 0.99,
+              "eval_episode_reward": 200.55
+            },
+            {
+              "itr": 130,
+              "step": 7020000,
+              "eval_success_rate": 1.0,
+              "eval_episode_reward": 204.595
+            },
+            {
+              "itr": 140,
+              "step": 7560000,
+              "eval_success_rate": 0.995,
+              "eval_episode_reward": 207.05
+            },
+            {
+              "itr": 150,
+              "step": 8100000,
+              "eval_success_rate": 1.0,
+              "eval_episode_reward": 208.52
+            }
+          ]
+        }
+      ],
+      "matched_steps": [
+        0,
+        540000,
+        1080000,
+        1620000
+      ],
+      "mean_training_stream_success": [
+        0.67,
+        0.865,
+        0.925,
+        0.98
+      ],
+      "paper_approximate_points": [
+        {
+          "step": 0,
+          "column": 43,
+          "median_row": 175.0,
+          "approx_success_percent": 66
+        },
+        {
+          "step": 540000,
+          "column": 119,
+          "median_row": 106.0,
+          "approx_success_percent": 88
+        },
+        {
+          "step": 1080000,
+          "column": 198,
+          "median_row": 88.0,
+          "approx_success_percent": 94
+        },
+        {
+          "step": 1620000,
+          "column": 278,
+          "median_row": 76.5,
+          "approx_success_percent": 98
+        }
+      ],
+      "paper_panel_max_steps": 3000000,
+      "released_default_iterations": 151,
+      "configuration": {
+        "observation_dim": 23,
+        "action_dim": 7,
+        "chunk_length": 4,
+        "denoising_steps": 20,
+        "trainable_denoising_steps": 10,
+        "n_envs": 50,
+        "episode_horizon": 300,
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "minibatch_transitions": 7500,
+        "rollout_decisions_per_worker": 300,
+        "ppo_epochs": 10,
+        "actor_hidden_dims": [
+          512,
+          512,
+          512
+        ]
+      },
+      "separate_final_evaluation": {
+        "num_episode": 200,
+        "eval_success_rate": 0.985,
+        "eval_episode_reward": 205.39,
+        "eval_best_reward": 0.985,
+        "time": 87.85224461555481
+      }
+    },
+    "square": {
+      "runs": [
+        {
+          "seed": 0,
+          "training_rollouts": 27,
+          "primitive_training_interactions": 2160000,
+          "checkpoint_name": "state_8000.pt",
+          "checkpoint_sha256": "368ce587294896b224eb549ba5f3a41cde3ebd249a1f6625eadd6926695c14b1",
+          "curve": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.375,
+              "eval_episode_reward": 63.93
+            },
+            {
+              "itr": 10,
+              "step": 720000,
+              "eval_success_rate": 0.455,
+              "eval_episode_reward": 76.675
+            },
+            {
+              "itr": 20,
+              "step": 1440000,
+              "eval_success_rate": 0.66,
+              "eval_episode_reward": 117.685
+            },
+            {
+              "itr": 30,
+              "step": 2160000,
+              "eval_success_rate": 0.735,
+              "eval_episode_reward": 150.315
+            }
+          ]
+        },
+        {
+          "seed": 1,
+          "training_rollouts": 27,
+          "primitive_training_interactions": 2160000,
+          "checkpoint_name": "state_8000.pt",
+          "checkpoint_sha256": "368ce587294896b224eb549ba5f3a41cde3ebd249a1f6625eadd6926695c14b1",
+          "curve": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.395,
+              "eval_episode_reward": 64.99
+            },
+            {
+              "itr": 10,
+              "step": 720000,
+              "eval_success_rate": 0.5,
+              "eval_episode_reward": 90.285
+            },
+            {
+              "itr": 20,
+              "step": 1440000,
+              "eval_success_rate": 0.64,
+              "eval_episode_reward": 118.445
+            },
+            {
+              "itr": 30,
+              "step": 2160000,
+              "eval_success_rate": 0.73,
+              "eval_episode_reward": 147.42
+            }
+          ]
+        },
+        {
+          "seed": 2,
+          "training_rollouts": 27,
+          "primitive_training_interactions": 2160000,
+          "checkpoint_name": "state_8000.pt",
+          "checkpoint_sha256": "368ce587294896b224eb549ba5f3a41cde3ebd249a1f6625eadd6926695c14b1",
+          "curve": [
+            {
+              "itr": 0,
+              "step": 0,
+              "eval_success_rate": 0.405,
+              "eval_episode_reward": 68.575
+            },
+            {
+              "itr": 10,
+              "step": 720000,
+              "eval_success_rate": 0.54,
+              "eval_episode_reward": 93.925
+            },
+            {
+              "itr": 20,
+              "step": 1440000,
+              "eval_success_rate": 0.61,
+              "eval_episode_reward": 119.715
+            },
+            {
+              "itr": 30,
+              "step": 2160000,
+              "eval_success_rate": 0.72,
+              "eval_episode_reward": 147.31
+            }
+          ]
+        }
+      ],
+      "matched_steps": [
+        0,
+        720000,
+        1440000,
+        2160000
+      ],
+      "mean_training_stream_success": [
+        0.39166666666666666,
+        0.49833333333333335,
+        0.6366666666666667,
+        0.7283333333333332
+      ],
+      "paper_approximate_points": [
+        {
+          "step": 0,
+          "column": 569,
+          "median_row": 249.0,
+          "approx_success_percent": 43
+        },
+        {
+          "step": 720000,
+          "column": 598,
+          "median_row": 222.0,
+          "approx_success_percent": 51
+        },
+        {
+          "step": 1440000,
+          "column": 629,
+          "median_row": 177.5,
+          "approx_success_percent": 66
+        },
+        {
+          "step": 2160000,
+          "column": 661,
+          "median_row": 154.0,
+          "approx_success_percent": 73
+        }
+      ],
+      "paper_panel_max_steps": 10000000,
+      "released_default_iterations": 201,
+      "configuration": {
+        "observation_dim": 23,
+        "action_dim": 7,
+        "chunk_length": 4,
+        "denoising_steps": 20,
+        "trainable_denoising_steps": 10,
+        "n_envs": 50,
+        "episode_horizon": 400,
+        "actor_lr": 0.0001,
+        "critic_lr": 0.001,
+        "minibatch_transitions": 10000,
+        "rollout_decisions_per_worker": 400,
+        "ppo_epochs": 10,
+        "actor_hidden_dims": [
+          1024,
+          1024,
+          1024
+        ]
+      }
+    }
+  },
+  "source_artifacts": [
+    {
+      "path": "tmp/pdfs/dppo-2409.00588v3.pdf",
+      "sha256": "4b81907b0a8ea7118e4922720f2e7d269d5cf00d3725e44fc6d25f49d02413f3"
+    },
+    {
+      "path": "tmp/pdfs/paper-page9-large.png",
+      "sha256": "13e6fafa34376e4af6b62ffb0cba53044ddbe115a080a52235800683a54b2743"
+    },
+    {
+      "path": "external/dppo/cfg/robomimic/finetune/can/ft_ppo_diffusion_mlp.yaml",
+      "sha256": "75e51e544b53786d0d4cd9050fa8d65339ddc06a56e4ab9536dc100efc085ba6"
+    },
+    {
+      "path": "checks/results/cluster/log/can-pilot-v8-s0/baseline/provenance/config.yaml",
+      "sha256": "4dc3e728ace72d2752360e2ec14c8a3dce2a06902be08afeb3e3a22f869fc170"
+    },
+    {
+      "path": "checks/results/cluster/log/can-pilot-v8-s0/baseline/provenance/manifest.json",
+      "sha256": "6ce67de8523089986cb03eaee34313e463602f935df6211d07d24e85a4faabb1"
+    },
+    {
+      "path": "checks/results/cluster/log/can-pilot-v8-s0/baseline/result.pkl",
+      "sha256": "b68be5a01819054772c11f3bd7f61746cafcaed83db08d33653a0e367a065b98"
+    },
+    {
+      "path": "external/dppo/cfg/robomimic/finetune/square/ft_ppo_diffusion_mlp.yaml",
+      "sha256": "60264e0945c6ae691cad88e28a08786fe0da5158a2cabf9dab2514d12f2cb238"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s0/upstream/training/provenance/config.yaml",
+      "sha256": "5e77e604ced777481abdf389b84b7395dc03dc7e26875eb93b89ba7e6c75284d"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s0/upstream/training/provenance/manifest.json",
+      "sha256": "7ea8a5fca1945fc6b1c2f5b924f011e080962b58b767b088ace4320e6016e7bb"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s0/upstream/training/result.pkl",
+      "sha256": "3b3d07fd8eff8a5b2aa3a878013bca098eba1c1e0911f848b519f824b9a75d79"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s1/upstream/training/provenance/config.yaml",
+      "sha256": "f8fb6f766a5efd0d9c18098a0bf84c6a30a02552e021d5543d2c0c8433cb6dcc"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s1/upstream/training/provenance/manifest.json",
+      "sha256": "26de0c8a42dbf09c158edaac38df4053036742069e8a70da582c43713d437722"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s1/upstream/training/result.pkl",
+      "sha256": "3f0d2d28c2f61eb6471305b81e1c8a8ecc523207ab54a8c75a7e62fbe4f7ae5a"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s2/upstream/training/provenance/config.yaml",
+      "sha256": "6979bb92cad0b77a13ac78d531840c9149aab385478cff56d2b3d1f3ef7d5397"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s2/upstream/training/provenance/manifest.json",
+      "sha256": "8a985d82d4d6ce37258ee8c37d3e92e5580028e3b0657fc7c9ff6e23b0171f4a"
+    },
+    {
+      "path": "checks/results/cluster/log/square-pilot-v11-s2/upstream/training/result.pkl",
+      "sha256": "94ed77a3c17f8b6358780d7b6baf19e3060507b390fc620b311a3b2e010dcf36"
+    },
+    {
+      "path": "checks/results/cluster/log/can-pilot-v8-s0/baseline-eval/result.npz",
+      "sha256": "6ed0d3f79aa8af964668e310eba4503d461964addc03287dcae1a62f7b2837c6"
+    }
+  ]
+}

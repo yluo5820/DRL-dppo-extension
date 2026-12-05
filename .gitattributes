@@ -1,0 +1,3 @@
+# Generated figures and reports are binary artifacts, not line-oriented text.
+*.pdf binary
+*.png binary

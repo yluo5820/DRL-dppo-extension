@@ -2,7 +2,7 @@
 
 A course project reproducing [Diffusion Policy Policy Optimization](https://arxiv.org/abs/2409.00588) and testing whether temporal structure in diffusion noise makes exploration more useful for reinforcement learning.
 
-**Start with [the research plan](docs/RESEARCH_PLAN.md).** It covers the overall project goals, findings, explicit stopping point, and examples of future directions. The correlated-noise investigation is in the conclusion and write-up phase; PPO ratio normalization remains a separate potential project.
+**Start with the [final report](docs/FINAL_REPORT.md), also available as a [seven-page PDF](output/pdf/dppo-correlated-noise-final-report.pdf).** The scoped correlated-noise investigation is complete. The [research plan](docs/RESEARCH_PLAN.md) retains its goals, stopping criteria, and independent future directions for teammates.
 
 ## Current findings and work
 
@@ -16,12 +16,14 @@ The [mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) finds lower early ph
 
 ![Can learning curves and conditional KL diagnostics](checks/results/controlled-analysis/learning-and-kl.png)
 
-The [actor-update analysis](docs/KL_BUDGET_PROTOCOL.md#actor-update-analysis--december-5-2026) finds that fewer updates plausibly contribute to the KL-cap losses, but do not establish their cause. Five of six runs stop after their first actor proposal in the first learning round. Count correlates with final success, while its relationship to the loss against each uncapped control is sensitive to one run. The central claim assessment is ready to close: no consistent natural-correlation benefit beyond stronger iid has been demonstrated in the tested regime. Remaining work is the paper-to-run comparison and report. One fixed actor-count control is optional, documented, and not submitted.
+The [actor-update analysis](docs/KL_BUDGET_PROTOCOL.md#actor-update-analysis--december-5-2026) finds that fewer updates plausibly contribute to the KL-cap losses, but do not establish their cause. Five of six runs stop after their first actor proposal in the first learning round. Count correlates with final success, while its relationship to the loss against each uncapped control is sensitive to one run. No consistent natural-correlation benefit beyond stronger iid has been demonstrated in the tested regime. The [paper-to-run comparison](docs/BASELINE_COMPARISON.md) finds close descriptive agreement with Figure 5's overlapping baseline curves, with documented evaluation and scope differences. The final report completes the investigation at this scope. One fixed actor-count control remains optional and unsubmitted.
 
 ## Reading map
 
 | Document | Purpose |
 | --- | --- |
+| [Final report](docs/FINAL_REPORT.md) / [PDF](output/pdf/dppo-correlated-noise-final-report.pdf) | Research question, completed findings, supported conclusions, and limits |
+| [Paper-to-run baseline comparison](docs/BASELINE_COMPARISON.md) | Figure/configuration mapping, approximate matched-budget curves, and reproduction scope |
 | [Research plan](docs/RESEARCH_PLAN.md) | Overall goals, progress, next experiments, and potential future directions |
 | [Can learning and KL analysis](docs/CAN_PILOT_ANALYSIS.md) | Evidence behind the current conclusions |
 | [Square and audit protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) | Current experiment settings and measurements |

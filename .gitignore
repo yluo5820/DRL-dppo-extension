@@ -32,3 +32,6 @@ slurm-*.out
 .env.*
 *.pem
 *.key
+
+# Local PDF source downloads and rendering intermediates.
+/tmp/

@@ -4,6 +4,7 @@ These are compact artifacts from the completed Can study and three-seed Square s
 
 | Location | Contents |
 | --- | --- |
+| `square-screen/baseline-comparison/` | Verified released-code baseline configurations and full curves, approximate paper Figure 5 readings with attribution, comparison figures, and final Square summary figure |
 | `controlled-analysis/analysis.json` | Matched-budget learning curves, final evaluations, KL summaries, and interpretation limits |
 | `controlled-analysis/update-series.json` | Per-update controlled-run diagnostics |
 | `controlled-analysis/policy-differences.json` | Checkpoint hashes and common-state/common-noise policy comparisons |
@@ -26,3 +27,5 @@ The local workspace also holds `checks/results/cluster/` with raw run evidence, 
 `scripts/analyze_kl_budget.py` uses `checks/results/square-kl-budget-v13/completed-metadata.json` and its verified `raw/` export, plus the original v11 episode arrays and v12 shared denoising bank/BC means. It reconstructs evaluation outcomes, preserves paired comparisons against v11, checks all six completion receipts, and summarizes enforcement, monitor-bank drift, and actual actor proposals. The earlier `kl-budget-setup/progress.json` remains the explicitly dated two-seed snapshot; the complete results are in `kl-budget/analysis.json`.
 
 `scripts/analyze_kl_update_counts.py` links those verified per-round actor counts to the v11/v13 paired checkpoint scores and v12/v13 BC drift. It produces `square-screen/kl-budget/update-count-analysis.json` and `update-count.png`/`.pdf`, including phase timing and leave-one-run-out sensitivity. The six adaptive arm/seed observations support descriptive associations, not a causal estimate of how much performance loss fewer updates explain.
+
+The [final report](../../docs/FINAL_REPORT.md) and [PDF](../../output/pdf/dppo-correlated-noise-final-report.pdf) synthesize these records. `scripts/compare_paper_baselines.py` checks the saved baseline configurations/source manifests and reconstructs their curves; its approximate paper readings require the versioned PDF render described in [the baseline comparison](../../docs/BASELINE_COMPARISON.md). `scripts/plot_final_results.py` uses the public replication summary. `scripts/render_final_report.py` renders the editable Markdown with ReportLab and Pillow; it does not recompute experiment outcomes.
