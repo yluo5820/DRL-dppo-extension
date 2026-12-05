@@ -2,7 +2,7 @@
 
 A course project reproducing [Diffusion Policy Policy Optimization](https://arxiv.org/abs/2409.00588) and testing whether temporal structure in diffusion noise makes exploration more useful for reinforcement learning.
 
-**Start with the [final report](docs/FINAL_REPORT.md), also available as a [seven-page PDF](output/pdf/dppo-correlated-noise-final-report.pdf).** The scoped correlated-noise investigation is complete. The [research plan](docs/RESEARCH_PLAN.md) retains its goals, stopping criteria, and independent future directions for teammates.
+**For the group report, start with the one-page [correlated-noise section](docs/CORRELATED_NOISE_SECTION.md) ([PDF](output/pdf/dppo-correlated-noise-section.pdf)) and the separate one-page [baseline section](docs/BASELINE_SECTION.md) ([PDF](output/pdf/dppo-baseline-section.pdf)).** Both are working sections for integration; teammates can extend the baseline independently. The [expanded report](docs/FINAL_REPORT.md) ([seven-page PDF](output/pdf/dppo-correlated-noise-final-report.pdf)) preserves the detailed evidence. The scoped correlated-noise investigation is complete. The [research plan](docs/RESEARCH_PLAN.md) retains its goals, stopping criteria, and independent future directions for teammates.
 
 ## Current findings and work
 
@@ -22,7 +22,9 @@ The [actor-update analysis](docs/KL_BUDGET_PROTOCOL.md#actor-update-analysis--de
 
 | Document | Purpose |
 | --- | --- |
-| [Final report](docs/FINAL_REPORT.md) / [PDF](output/pdf/dppo-correlated-noise-final-report.pdf) | Research question, completed findings, supported conclusions, and limits |
+| [Correlated-noise section](docs/CORRELATED_NOISE_SECTION.md) / [PDF](output/pdf/dppo-correlated-noise-section.pdf) | One-page contribution for the group report: controls, primary figure, KL table, and conclusions |
+| [Baseline section](docs/BASELINE_SECTION.md) / [PDF](output/pdf/dppo-baseline-section.pdf) | Separate one-page baseline draft for teammates to revise and extend |
+| [Expanded report](docs/FINAL_REPORT.md) / [PDF](output/pdf/dppo-correlated-noise-final-report.pdf) | Detailed findings, mechanism analysis, supported conclusions, and limits |
 | [Paper-to-run baseline comparison](docs/BASELINE_COMPARISON.md) | Figure/configuration mapping, approximate matched-budget curves, and reproduction scope |
 | [Research plan](docs/RESEARCH_PLAN.md) | Overall goals, progress, next experiments, and potential future directions |
 | [Can learning and KL analysis](docs/CAN_PILOT_ANALYSIS.md) | Evidence behind the current conclusions |
@@ -34,6 +36,15 @@ The [actor-update analysis](docs/KL_BUDGET_PROTOCOL.md#actor-update-analysis--de
 | [Research notes](docs/RESEARCH_NOTES.md) | Literature review, mathematical details, and earlier decisions |
 | [Environment notes](environment/README.md) | Dependency versions, simulator setup, and evaluation conventions |
 | [Result inventory](checks/results/README.md) | Included evidence and how it relates to local raw runs |
+
+The compact PDFs are generated from the editable Markdown sections. With ReportLab and Pillow installed, regenerate them using:
+
+```bash
+python3 scripts/render_final_report.py --compact --source docs/CORRELATED_NOISE_SECTION.md --output output/pdf/dppo-correlated-noise-section.pdf
+python3 scripts/render_final_report.py --compact --source docs/BASELINE_SECTION.md --output output/pdf/dppo-baseline-section.pdf
+```
+
+Running the renderer without arguments regenerates the expanded report.
 
 ## Get the pinned source
 
