@@ -1,0 +1,588 @@
+{
+  "status": "passed",
+  "observed_utc": "2026-12-05T16:14:17.026688+00:00",
+  "completed_eastern": "2026-12-05T08:11:01-05:00",
+  "training_runs": 6,
+  "training_primitive_interactions": 12960000,
+  "continuations": 11520,
+  "source_bundle_sha256": "6a858fdf511215171047fe1fd7b1b7ec7b63da466ccbc0ca1da7110539d300a4",
+  "metadata_sha256": "e0276b0194f9faa88134f83537b1df3c38a46f76a2f51e32f471af1453a26495",
+  "export_manifest_sha256": "4e2aa2806cf128c28f8c5db4c991e1a0d7765f337173e9f6cba0ece045d66bec",
+  "reference_denoising_bank_sha256": "00ef766a339d66b1436c98f93fbba0bfdc16f21c9834e47357f0f0083d01d2c6",
+  "reference_denoising_means_sha256": "7564ed3ab7badf549a81f66cb05fa676e2725229cdb88daf913862625075e047",
+  "v11_mechanism_analysis_sha256": "277d359588f93b16b27c22a0997775c4dc6e0ffe03043b1bab43af6457c34f92",
+  "v11_replication_summary_sha256": "06a0491b2176b73ee9724e4bab4ec84bf615be1a2527e62af3ed584d74f454e9",
+  "verification": "All receipts, actor updates, audit pairing and reward-derived outcomes checked; all 606 exports hash-verified. Final shared transition means checked against their diagnostic hashes. Full per-update Gaussian recomputation passed on cluster.",
+  "uncertainty": "10,000 paired bootstrap draws jointly resample the same 500 evaluation resets or 20 reference trajectories across all frozen policies. These are conditional-on-trained-policy intervals, not uncertainty over new training seeds.",
+  "runs": [
+    {
+      "seed": 0,
+      "arm": "correlated",
+      "checkpoints": {
+        "10": {
+          "success_rate": 0.466,
+          "mean_episode_return": 77.888,
+          "mean_success_time_capped_steps": 324.752
+        },
+        "20": {
+          "success_rate": 0.596,
+          "mean_episode_return": 113.876,
+          "mean_success_time_capped_steps": 289.52
+        },
+        "30": {
+          "success_rate": 0.7,
+          "mean_episode_return": 135.558,
+          "mean_success_time_capped_steps": 268.36
+        }
+      },
+      "normalized_success_auc": 0.5233333333333333,
+      "training_evaluations": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 152.32218408584595,
+          "eval_success_rate": 0.385,
+          "eval_episode_reward": 61.43,
+          "eval_best_reward": 0.3875
+        },
+        {
+          "itr": 10,
+          "step": 720000,
+          "time": 127.35722303390503,
+          "eval_success_rate": 0.43,
+          "eval_episode_reward": 74.97,
+          "eval_best_reward": 0.435
+        },
+        {
+          "itr": 20,
+          "step": 1440000,
+          "time": 127.24250221252441,
+          "eval_success_rate": 0.595,
+          "eval_episode_reward": 103.075,
+          "eval_best_reward": 0.595
+        },
+        {
+          "itr": 30,
+          "step": 2160000,
+          "time": 126.78600859642029,
+          "eval_success_rate": 0.705,
+          "eval_episode_reward": 139.185,
+          "eval_best_reward": 0.70875
+        }
+      ],
+      "accepted_actor_proposals": 2210,
+      "actor_proposals": 2210,
+      "skipped_actor_steps": 2990,
+      "budget_limited_rounds": 18,
+      "mean_control_kl": 0.04427369590848684,
+      "mean_guard_holdout_kl": 0.039031476248055696,
+      "mean_shared_iid_update_drift": 0.02404741564980493,
+      "final_bc_drift_common_iid": 0.498099687386932
+    },
+    {
+      "seed": 0,
+      "arm": "permuted",
+      "checkpoints": {
+        "10": {
+          "success_rate": 0.462,
+          "mean_episode_return": 81.884,
+          "mean_success_time_capped_steps": 320.696
+        },
+        "20": {
+          "success_rate": 0.612,
+          "mean_episode_return": 113.98,
+          "mean_success_time_capped_steps": 289.416
+        },
+        "30": {
+          "success_rate": 0.7,
+          "mean_episode_return": 138.848,
+          "mean_success_time_capped_steps": 264.568
+        }
+      },
+      "normalized_success_auc": 0.5358333333333334,
+      "training_evaluations": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 153.08827781677246,
+          "eval_success_rate": 0.385,
+          "eval_episode_reward": 61.43,
+          "eval_best_reward": 0.3875
+        },
+        {
+          "itr": 10,
+          "step": 720000,
+          "time": 130.10567998886108,
+          "eval_success_rate": 0.48,
+          "eval_episode_reward": 80.835,
+          "eval_best_reward": 0.48
+        },
+        {
+          "itr": 20,
+          "step": 1440000,
+          "time": 127.76939129829407,
+          "eval_success_rate": 0.59,
+          "eval_episode_reward": 110.91,
+          "eval_best_reward": 0.59
+        },
+        {
+          "itr": 30,
+          "step": 2160000,
+          "time": 127.60258865356445,
+          "eval_success_rate": 0.69,
+          "eval_episode_reward": 141.28,
+          "eval_best_reward": 0.695
+        }
+      ],
+      "accepted_actor_proposals": 3084,
+      "actor_proposals": 3084,
+      "skipped_actor_steps": 2116,
+      "budget_limited_rounds": 12,
+      "mean_control_kl": 0.043428707867860794,
+      "mean_guard_holdout_kl": 0.05892948215254224,
+      "mean_shared_iid_update_drift": 0.03107691678003623,
+      "final_bc_drift_common_iid": 1.173781887847897
+    },
+    {
+      "seed": 1,
+      "arm": "correlated",
+      "checkpoints": {
+        "10": {
+          "success_rate": 0.44,
+          "mean_episode_return": 74.414,
+          "mean_success_time_capped_steps": 328.016
+        },
+        "20": {
+          "success_rate": 0.494,
+          "mean_episode_return": 89.274,
+          "mean_success_time_capped_steps": 313.416
+        },
+        "30": {
+          "success_rate": 0.606,
+          "mean_episode_return": 111.6,
+          "mean_success_time_capped_steps": 291.872
+        }
+      },
+      "normalized_success_auc": 0.49833333333333335,
+      "training_evaluations": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 152.02880215644836,
+          "eval_success_rate": 0.395,
+          "eval_episode_reward": 64.99,
+          "eval_best_reward": 0.395
+        },
+        {
+          "itr": 10,
+          "step": 720000,
+          "time": 129.06560635566711,
+          "eval_success_rate": 0.45,
+          "eval_episode_reward": 75.32,
+          "eval_best_reward": 0.4525
+        },
+        {
+          "itr": 20,
+          "step": 1440000,
+          "time": 128.62330031394958,
+          "eval_success_rate": 0.56,
+          "eval_episode_reward": 96.525,
+          "eval_best_reward": 0.5625
+        },
+        {
+          "itr": 30,
+          "step": 2160000,
+          "time": 126.81029272079468,
+          "eval_success_rate": 0.575,
+          "eval_episode_reward": 107.81,
+          "eval_best_reward": 0.575
+        }
+      ],
+      "accepted_actor_proposals": 1256,
+      "actor_proposals": 1256,
+      "skipped_actor_steps": 3944,
+      "budget_limited_rounds": 22,
+      "mean_control_kl": 0.048256700356992394,
+      "mean_guard_holdout_kl": 0.04347732451816018,
+      "mean_shared_iid_update_drift": 0.01845263668264334,
+      "final_bc_drift_common_iid": 0.6677112438488038
+    },
+    {
+      "seed": 1,
+      "arm": "permuted",
+      "checkpoints": {
+        "10": {
+          "success_rate": 0.468,
+          "mean_episode_return": 81.372,
+          "mean_success_time_capped_steps": 321.312
+        },
+        "20": {
+          "success_rate": 0.584,
+          "mean_episode_return": 108.408,
+          "mean_success_time_capped_steps": 294.752
+        },
+        "30": {
+          "success_rate": 0.678,
+          "mean_episode_return": 129.284,
+          "mean_success_time_capped_steps": 274.568
+        }
+      },
+      "normalized_success_auc": 0.5241666666666667,
+      "training_evaluations": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 154.18940663337708,
+          "eval_success_rate": 0.395,
+          "eval_episode_reward": 64.99,
+          "eval_best_reward": 0.395
+        },
+        {
+          "itr": 10,
+          "step": 720000,
+          "time": 129.01903176307678,
+          "eval_success_rate": 0.49,
+          "eval_episode_reward": 87.395,
+          "eval_best_reward": 0.49
+        },
+        {
+          "itr": 20,
+          "step": 1440000,
+          "time": 129.89236426353455,
+          "eval_success_rate": 0.565,
+          "eval_episode_reward": 105.0,
+          "eval_best_reward": 0.56625
+        },
+        {
+          "itr": 30,
+          "step": 2160000,
+          "time": 129.0012469291687,
+          "eval_success_rate": 0.64,
+          "eval_episode_reward": 125.12,
+          "eval_best_reward": 0.64125
+        }
+      ],
+      "accepted_actor_proposals": 2241,
+      "actor_proposals": 2241,
+      "skipped_actor_steps": 2959,
+      "budget_limited_rounds": 17,
+      "mean_control_kl": 0.045476933797964685,
+      "mean_guard_holdout_kl": 0.06174048064992978,
+      "mean_shared_iid_update_drift": 0.020660864905669138,
+      "final_bc_drift_common_iid": 0.5193527700763854
+    },
+    {
+      "seed": 2,
+      "arm": "correlated",
+      "checkpoints": {
+        "10": {
+          "success_rate": 0.466,
+          "mean_episode_return": 80.11,
+          "mean_success_time_capped_steps": 322.512
+        },
+        "20": {
+          "success_rate": 0.588,
+          "mean_episode_return": 111.576,
+          "mean_success_time_capped_steps": 291.752
+        },
+        "30": {
+          "success_rate": 0.68,
+          "mean_episode_return": 135.632,
+          "mean_success_time_capped_steps": 268.288
+        }
+      },
+      "normalized_success_auc": 0.5441666666666667,
+      "training_evaluations": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 152.90319871902466,
+          "eval_success_rate": 0.405,
+          "eval_episode_reward": 68.575,
+          "eval_best_reward": 0.405
+        },
+        {
+          "itr": 10,
+          "step": 720000,
+          "time": 129.36770677566528,
+          "eval_success_rate": 0.485,
+          "eval_episode_reward": 86.43,
+          "eval_best_reward": 0.485
+        },
+        {
+          "itr": 20,
+          "step": 1440000,
+          "time": 127.91500878334045,
+          "eval_success_rate": 0.595,
+          "eval_episode_reward": 111.935,
+          "eval_best_reward": 0.595
+        },
+        {
+          "itr": 30,
+          "step": 2160000,
+          "time": 126.9518313407898,
+          "eval_success_rate": 0.7,
+          "eval_episode_reward": 140.125,
+          "eval_best_reward": 0.7
+        }
+      ],
+      "accepted_actor_proposals": 2524,
+      "actor_proposals": 2524,
+      "skipped_actor_steps": 2676,
+      "budget_limited_rounds": 15,
+      "mean_control_kl": 0.042581552281402625,
+      "mean_guard_holdout_kl": 0.05834068751965578,
+      "mean_shared_iid_update_drift": 0.02661503593509014,
+      "final_bc_drift_common_iid": 0.7328300205321091
+    },
+    {
+      "seed": 2,
+      "arm": "permuted",
+      "checkpoints": {
+        "10": {
+          "success_rate": 0.506,
+          "mean_episode_return": 85.832,
+          "mean_success_time_capped_steps": 317.056
+        },
+        "20": {
+          "success_rate": 0.596,
+          "mean_episode_return": 110.432,
+          "mean_success_time_capped_steps": 292.736
+        },
+        "30": {
+          "success_rate": 0.668,
+          "mean_episode_return": 123.47,
+          "mean_success_time_capped_steps": 280.304
+        }
+      },
+      "normalized_success_auc": 0.525,
+      "training_evaluations": [
+        {
+          "itr": 0,
+          "step": 0,
+          "time": 154.13685631752014,
+          "eval_success_rate": 0.405,
+          "eval_episode_reward": 68.575,
+          "eval_best_reward": 0.405
+        },
+        {
+          "itr": 10,
+          "step": 720000,
+          "time": 130.6163101196289,
+          "eval_success_rate": 0.475,
+          "eval_episode_reward": 82.35,
+          "eval_best_reward": 0.475
+        },
+        {
+          "itr": 20,
+          "step": 1440000,
+          "time": 128.89495968818665,
+          "eval_success_rate": 0.55,
+          "eval_episode_reward": 102.395,
+          "eval_best_reward": 0.55125
+        },
+        {
+          "itr": 30,
+          "step": 2160000,
+          "time": 128.8671429157257,
+          "eval_success_rate": 0.695,
+          "eval_episode_reward": 129.77,
+          "eval_best_reward": 0.695
+        }
+      ],
+      "accepted_actor_proposals": 1935,
+      "actor_proposals": 1935,
+      "skipped_actor_steps": 3265,
+      "budget_limited_rounds": 19,
+      "mean_control_kl": 0.045401594816492155,
+      "mean_guard_holdout_kl": 0.05339643206948844,
+      "mean_shared_iid_update_drift": 0.021955344785685435,
+      "final_bc_drift_common_iid": 0.46920239800259966
+    }
+  ],
+  "summaries": {
+    "correlated": {
+      "final_success": 0.662,
+      "original_final_success": 0.7573333333333333,
+      "mean_return": 127.59666666666665,
+      "normalized_success_auc": 0.5219444444444444,
+      "accepted_actor_proposals": 1996.6666666666667,
+      "mean_control_kl": 0.04503731618229395,
+      "mean_guard_holdout_kl": 0.046949829428623885,
+      "mean_shared_iid_update_drift": 0.02303836275584614,
+      "final_bc_drift_common_iid": 0.6328803172559483
+    },
+    "permuted": {
+      "final_success": 0.682,
+      "original_final_success": 0.774,
+      "mean_return": 130.534,
+      "normalized_success_auc": 0.5283333333333333,
+      "accepted_actor_proposals": 2420.0,
+      "mean_control_kl": 0.04476907882743921,
+      "mean_guard_holdout_kl": 0.05802213162398682,
+      "mean_shared_iid_update_drift": 0.0245643754904636,
+      "final_bc_drift_common_iid": 0.7207790186422939
+    }
+  },
+  "paired_comparisons": {
+    "success": {
+      "budget_permuted_minus_natural": {
+        "mean": 0.02,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.009333333333333332,
+          0.048666666666666664
+        ]
+      },
+      "original_permuted_minus_natural": {
+        "mean": 0.01666666666666667,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.008666666666666668,
+          0.043333333333333335
+        ]
+      },
+      "correlated_budget_minus_original": {
+        "mean": -0.09533333333333334,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.124,
+          -0.066
+        ]
+      },
+      "permuted_budget_minus_original": {
+        "mean": -0.092,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.12066666666666667,
+          -0.06333333333333334
+        ]
+      },
+      "change_in_permutation_advantage": {
+        "mean": 0.0033333333333333266,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.037333333333333336,
+          0.04333333333333333
+        ]
+      }
+    },
+    "episode_return": {
+      "budget_permuted_minus_natural": {
+        "mean": 2.937333333333333,
+        "fixed_policy_reset_bootstrap_95": [
+          -2.9827500000000002,
+          8.823366666666665
+        ]
+      },
+      "original_permuted_minus_natural": {
+        "mean": 6.508666666666666,
+        "fixed_policy_reset_bootstrap_95": [
+          0.9271999999999998,
+          12.321366666666664
+        ]
+      },
+      "correlated_budget_minus_original": {
+        "mean": -26.872666666666664,
+        "fixed_policy_reset_bootstrap_95": [
+          -32.622033333333334,
+          -20.85395
+        ]
+      },
+      "permuted_budget_minus_original": {
+        "mean": -30.444,
+        "fixed_policy_reset_bootstrap_95": [
+          -36.4737,
+          -24.456416666666666
+        ]
+      },
+      "change_in_permutation_advantage": {
+        "mean": -3.571333333333334,
+        "fixed_policy_reset_bootstrap_95": [
+          -11.748733333333334,
+          4.404016666666667
+        ]
+      }
+    },
+    "success_time_capped_steps": {
+      "budget_permuted_minus_natural": {
+        "mean": -3.026666666666667,
+        "fixed_policy_reset_bootstrap_95": [
+          -8.773399999999999,
+          2.7333333333333316
+        ]
+      },
+      "original_permuted_minus_natural": {
+        "mean": -6.384000000000001,
+        "fixed_policy_reset_bootstrap_95": [
+          -12.053933333333331,
+          -0.9330000000000049
+        ]
+      },
+      "correlated_budget_minus_original": {
+        "mean": 26.29333333333333,
+        "fixed_policy_reset_bootstrap_95": [
+          20.421266666666668,
+          31.893399999999996
+        ]
+      },
+      "permuted_budget_minus_original": {
+        "mean": 29.650666666666663,
+        "fixed_policy_reset_bootstrap_95": [
+          23.805,
+          35.58433333333333
+        ]
+      },
+      "change_in_permutation_advantage": {
+        "mean": 3.357333333333334,
+        "fixed_policy_reset_bootstrap_95": [
+          -4.426666666666667,
+          11.301533333333333
+        ]
+      }
+    }
+  },
+  "frozen_sampler_effects": {
+    "80": {
+      "permuted_minus_correlated": {
+        "mean": -0.0026041666666666756,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.019270833333333348,
+          0.01510416666666664
+        ]
+      },
+      "scaled_minus_correlated": {
+        "mean": -0.0005208333333333384,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.018750000000000006,
+          0.01666666666666668
+        ]
+      },
+      "permuted_minus_scaled": {
+        "mean": -0.0020833333333333376,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.02291666666666668,
+          0.019270833333333338
+        ]
+      }
+    },
+    "200": {
+      "permuted_minus_correlated": {
+        "mean": 0.0027777777777777827,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.0032552083333333356,
+          0.011160714285714293
+        ]
+      },
+      "scaled_minus_correlated": {
+        "mean": 0.0013888888888888885,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.009722222222222217,
+          0.013621794871794867
+        ]
+      },
+      "permuted_minus_scaled": {
+        "mean": 0.0013888888888888941,
+        "fixed_policy_reset_bootstrap_95": [
+          -0.007440476190476182,
+          0.011029411764705883
+        ]
+      }
+    }
+  }
+}

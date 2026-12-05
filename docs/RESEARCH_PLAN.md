@@ -1,6 +1,6 @@
 # DPPO research plan
 
-Updated December 4, 2026. This project studies how diffusion policies should be adapted for reinforcement learning, using DPPO as the starting point. The plan brings together the overall research goals, completed findings, current experiments, and examples of other potential directions. **Yiran’s current focus is the correlated-noise exploration study.**
+Updated December 5, 2026. This project studies how diffusion policies should be adapted for reinforcement learning, using DPPO as the starting point. The plan brings together the overall research goals, completed findings, current experiments, and examples of other potential directions. **Yiran’s current focus is the correlated-noise exploration study.**
 
 The course goal is to reproduce DPPO fine-tuning, make a motivated modification, and explain its effects. A well-supported negative result is a valid outcome. The project prioritizes a clear RL question and discriminating experiments over a large benchmark sweep.
 
@@ -10,7 +10,7 @@ The course goal is to reproduce DPPO fine-tuning, make a motivated modification,
 2. **Analyze the mechanism.** Trace how randomness in denoising changes action distributions, physical exploration, task behavior, and PPO updates. Use those measurements to distinguish competing explanations for learning results.
 3. **Test motivated modifications.** Start with temporal noise structure, compare against controls that separate structure from strength, and explain both improvements and failures. Other method questions can build on the same baseline and evaluation framework.
 
-The initial experimental scope is state-observation MLP policies on Can and Square. All five Square methods have completed training seeds 0, 1, and 2, and the frozen covariance crossover has completed. The next test, natural/permuted training under an explicit conditional-KL budget with three seeds per arm, was submitted December 4 at 23:09 EST: preparation **7560735**, array **7560736**. Broader benchmarks and complete BC pretraining are later extensions.
+The initial experimental scope is state-observation MLP policies on Can and Square. All five Square methods have completed training seeds 0, 1, and 2, the frozen covariance crossover has completed, and all six KL-budget follow-ups finished December 5 at **08:11 EST**. The priority is now to synthesize the mechanism results and complete the paper-to-run comparison. Broader benchmarks and complete BC pretraining are later extensions.
 
 ## Current direction and hypothesis
 
@@ -106,12 +106,27 @@ On shared observations and noisy action inputs, permuted-trained final policies 
 
 The original from-reset advantage also fails to carry over to final learned weights on the common continuation bank: averaged over the three samplers, permuted-trained weights score 2.71 / 2.04 points below natural-trained weights at steps 80 / 200. These conditional comparisons are bank-dependent and uncertain; they motivate examining learned state visitation alongside optimization. See [the full crossover results and protocol](SQUARE_CROSSOVER_PROTOCOL.md#completed-results--december-4-2026) and [numerical evidence](../checks/results/square-screen/crossover/analysis.json).
 
-## Current experiment and next steps
+## Completed KL-budget experiment
+
+Preparation **7560735** and all six tasks of array **7560736** passed, including all evaluations, budget checks, and **11,520 frozen continuations**. The shared 0.05-nat cap was selected from the median of 156 completed v11 update measurements before the follow-up ran. Each new run retained the 2.16M environment-interaction budget.
+
+| Method | Original three-seed success | With KL budget | Change |
+| --- | ---: | ---: | ---: |
+| Natural correlation | 75.73% | 66.20% | −9.53 points |
+| Permuted correlation | 77.40% | 68.20% | −9.20 points |
+
+All six capped runs score below their corresponding uncapped runs. Learning-curve area and return also decline for both methods. Permutation's capped seed differences are 0, +7.2, and −1.2 points: a +2.00-point mean, with a fixed-policy paired-reset interval of −0.93 to +4.87. The change from its original +1.67-point mean advantage is small and uncertain. This intervention did not improve performance or clearly change the relative ordering.
+
+The constraint works on its enforcement bank, with mean KL about 0.045 for both arms. It retains only **38.4% / 46.5%** of the original actor proposals for natural/permuted, while preserving critic work. Final common-input departure from BC falls about 28–29% for both methods. Drift outside the enforcement bank and the number of accepted actor steps remain different, so this is not a clean equalization of all optimization effects. Lost performance is consistent with restricted adaptation, but the experiment does not isolate fewer actor steps as its sole cause.
+
+The new continuation tests again show no clear direct sampler advantage: swapping natural for permuted noise changes success by −0.26 / +0.28 points at branch steps 80 / 200, with paired intervals including zero. See [the complete KL-budget report](KL_BUDGET_PROTOCOL.md#completed-results--december-5-2026) and [numerical analysis](../checks/results/square-screen/kl-budget/analysis.json). No additional training has been submitted.
+
+## Next steps
 
 The [completed mechanism analysis](SQUARE_MECHANISM_ANALYSIS.md) finds 12–20% lower mean early physical spread under permutation, despite its higher average final score. Its full trajectories are usually smoother, but its injected noise is rougher and its final-policy first actions are not smoother on common states. Smaller average PPO drift also fails to explain all seeds. Crucially, all 7,200 saved short exploration branches have zero reward: their dispersion cannot establish usefulness near task completion.
 
-1. **Compare natural/permuted training under an explicit conditional-KL budget.** The completed crossover found little direct sampler benefit and a remaining common-state drift difference. Run both arms for three seeds at the existing 2.16M interaction budget, selecting the KL-budget rule from existing diagnostics before outcomes. Record exact conditional KL under each covariance and a shared iid metric, update counts, and performance. This tests update magnitude while retaining possible gradient-direction and exploration effects. These six runs have been submitted. The [fixed KL-budget protocol](KL_BUDGET_PROTOCOL.md) specifies the 0.05-nat cap, its selection from 156 completed update measurements, actor-only enforcement, monitoring, and paired evaluations; submission records are maintained there.
-2. **Keep from-reset and common-state continuation evaluations together.** Reuse the fixed bank for the next trained policies. Their disagreement is informative: a higher from-reset score need not mean better continuation from states reached by a reference controller. Preserve the current negative sampler finding; broader correlation sweeps are lower priority. PPO ratio normalization remains the immediate complementary direction.
+1. **Synthesize the completed mechanism evidence.** Separate injected noise statistics, physical exploration, direct frozen-sampler effects, learned policy quality, and optimization changes. Analyze how accepted actor steps and drift outside the control bank relate to the KL-budget losses, without treating six runs as proof of a causal mechanism. Preserve the negative results and uncertainty in permutation's modest average lead.
+2. **Keep from-reset and common-state continuation evaluations together.** Their disagreement is informative: a higher from-reset score need not mean better continuation from states reached by a reference controller. Further training should answer a specific unresolved question; a broad correlation or KL-threshold sweep is lower priority. PPO ratio normalization remains a separate complementary direction, not an experiment already launched.
 3. **Complete the paper-to-run comparison.** Map the released Can and Square settings to the corresponding published DPPO curves and compare behavior at matched interaction budgets. Keep the full Can replication, short Square screen, and multi-seed modification study distinct in the report.
 
 Each replication retained the 200-episode final evaluation and 500 paired episodes at checkpoints 10, 20, and 30, with the same evaluation seeds as seed 0. Array **7525344** completed seed 1; array **7537507** completed seed-2 recovery. Those training runs and the subsequent frozen crossover are complete. Exact training settings and execution records are in [the Square and audit protocol](SQUARE_AND_AUDIT_PROTOCOL.md).
