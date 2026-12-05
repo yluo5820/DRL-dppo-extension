@@ -11,6 +11,7 @@ These are compact artifacts from the completed Can study and three-seed Square s
 | `controlled-analysis/learning-and-kl.png` and `.pdf` | Learning and KL figures |
 | `square-screen/replication-progress.json` | Per-seed results for all three completed Square seeds, equal-weight descriptive averages, and recovery verification |
 | `square-screen/mechanisms/` | Three-seed paired behavior, learned exploration, PPO diagnostics, covariance calculations, source hashes, and PNG/PDF figures |
+| `square-screen/kl-budget-setup/` | Frozen KL-threshold selection from 156 v11 update measurements and local validation evidence |
 | `square-screen/crossover/` | Completed 39-condition frozen crossover: 12,480 continuations, paired reset-bootstrap intervals, common-state denoising drift, and PNG/PDF figure |
 | `square-screen/analysis.json` | Completed Can/Square checkpoint audits, paired episode comparisons, Square curves, and endpoint KL summaries |
 | `frozen-summary/` | Frozen-policy summary exports with source hashes; cluster output paths removed, numerical findings unchanged |

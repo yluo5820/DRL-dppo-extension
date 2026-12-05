@@ -41,6 +41,8 @@ def parse_args():
     parser.add_argument("--noise-arm", choices=["iid", "correlated", "permuted", "scaled"],
                         help="Use the covariance-aware controlled PPO implementation")
     parser.add_argument("--noise-scale", type=float, default=1., help="Fixed innovation scale for the calibrated scaled arm")
+    parser.add_argument("--kl-budget", type=float, help="Actor update cap on mean exact conditional KL")
+    parser.add_argument("--kl-reference-bank", type=Path, help="Fixed shared denoising probe; diagnostics only")
     args = parser.parse_args()
     allowed = {"gym": {"hopper"}, "robomimic": {"can", "square"}}
     if args.task not in allowed[args.suite]:
@@ -52,6 +54,11 @@ def parse_args():
         parser.error("Noise arms apply to training; evaluation uses the common original sampler")
     if args.noise_scale != 1 and args.noise_arm != "scaled":
         parser.error("Only the scaled independent-noise arm accepts a nonunit scale")
+    if args.kl_budget is not None and (args.noise_arm not in ("correlated", "permuted") or
+                                      not math.isfinite(args.kl_budget) or args.kl_budget <= 0):
+        parser.error("--kl-budget requires natural/permuted correlation and a finite positive value")
+    if args.kl_reference_bank and args.kl_budget is None:
+        parser.error("--kl-reference-bank requires --kl-budget")
     return args, stage
 
 
@@ -110,6 +117,14 @@ def config_for(args, stage):
             cfg.model.noise_permuted = args.noise_arm == "permuted"
             cfg.model.noise_scale = args.noise_scale
             cfg.model.diagnostics_path = str(Path(cfg.logdir) / "update-diagnostics.jsonl")
+    if getattr(args, "kl_budget", None) is not None:
+        from omegaconf import open_dict
+        cfg._target_ = "experiments.kl_budget_agent.KLBudgetAgent"
+        cfg.train.target_kl = None
+        with open_dict(cfg.model):
+            cfg.model._target_ = "experiments.kl_budget.KLBudgetDiffusion"
+            cfg.model.kl_budget = args.kl_budget
+            cfg.model.kl_reference_bank = str(args.kl_reference_bank.resolve()) if args.kl_reference_bank else None
     OmegaConf.resolve(cfg)
     return cfg, source / f"{config_name}.yaml"
 

@@ -62,4 +62,8 @@ if [[ "$1" == crossover ]]; then
   shift
   exec "$DPPO_PYTHON" "${DPPO_PROJECT_DIR}/scripts/square_crossover.py" "$@"
 fi
+if [[ "$1" == kl-budget ]]; then
+  shift
+  exec "$DPPO_PYTHON" "${DPPO_PROJECT_DIR}/scripts/kl_budget_campaign.py" "$@"
+fi
 exec bash "${DPPO_PROJECT_DIR}/scripts/run_experiment.sh" "$@"

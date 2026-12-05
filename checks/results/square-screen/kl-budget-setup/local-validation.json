@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "guard": {
+    "feasible_backtrack": true,
+    "actor_stops": true,
+    "adam_rejection_rollback": true,
+    "inactive_cap_bitwise_parity": true,
+    "no_added_random_draws": true
+  },
+  "models": {
+    "correlated": {
+      "mean_control_kl": 3.49167748936452e-05,
+      "actor_proposals": 1,
+      "skipped": 2,
+      "full_gaussian_kl_agreement": true,
+      "iteration_reset": true
+    },
+    "permuted": {
+      "mean_control_kl": 3.551874397089705e-05,
+      "actor_proposals": 1,
+      "skipped": 2,
+      "full_gaussian_kl_agreement": true,
+      "iteration_reset": true
+    }
+  },
+  "configuration_resolution": "passed: 50x400 rollout, 31 iterations, 201-step scheduler, 10 PPO epochs, 0.05 budget",
+  "array_dispatch": "all six mappings passed; invalid indices rejected",
+  "v11_critic_minibatches": "all 156 original actor-update rounds used all 200 minibatches",
+  "source_sha256": {
+    "experiments/kl_budget.py": "58817b6495ab024256b7ed52251a51c6c00aad4f0f66235e08c381af57d93474",
+    "experiments/kl_budget_agent.py": "18e7084e2bc08ecdf27e03d64774e6dbe4005a0337ef11d04c5f3739bb401197",
+    "checks/kl_budget.py": "d09eaacbf5dcd3dd5bb140d929390abee71e90a18d83dc211c164fc513d8c999",
+    "checks/verify_kl_budget.py": "5b25a691f10754dc904c6a47e9735d6d306a3e26b1c2af02d231d4448fd6c4a6",
+    "scripts/experiment.py": "40e51b2af49fe66923f2db4f8d5342a6f46ed876e5ab4959dede06ba44276fc1",
+    "scripts/kl_budget_campaign.py": "f3851016684065499f22c24c5ae9aed4c217ddf6919b9e1987cb500670894bff",
+    "scripts/ice_kl_budget.sh": "22d672c1ac9067713ccdc503e2a25aa5793590b25ac3a3fb803aebcc2f74d7b6"
+  }
+}
