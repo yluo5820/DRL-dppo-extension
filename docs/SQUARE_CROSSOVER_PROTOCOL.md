@@ -1,6 +1,6 @@
 # Covariance crossover at fixed weights and states
 
-Specified December 4, 2026, after the [three-seed mechanism analysis](SQUARE_MECHANISM_ANALYSIS.md). Implemented and submitted at **17:18 EST**: preparation job **7553968** and dependent array **7553969**. Submission is not evidence that simulator checks or scientific conditions have completed.
+Specified December 4, 2026, after the [three-seed mechanism analysis](SQUARE_MECHANISM_ANALYSIS.md). Submitted at **17:18 EST** and **completed at 21:04:38 EST** that day: preparation job **7553968** and all 13 tasks of array **7553969** exited successfully. All 39 scientific conditions and 12,480 continuations passed verification. The original design is preserved below, followed by the completed results.
 
 ## Question and interventions
 
@@ -54,7 +54,7 @@ The dependent array contains 13 tasks, one weight setting per task, each running
 
 ## Implementation and submission record
 
-Entry point: `scripts/square_crossover.py`; array wrapper: `scripts/ice_square_crossover.sh`. Local validation in `checks/square_crossover.py` passed BC/learned checkpoint tensor checks, parity against the existing evaluator, fixed-weight covariance swaps, seeded sampling repeatability, rejection of a deliberately mismatched replay, continuation horizon/reward accounting, autoreset terminal observations, and empty-stratum handling. All 13 dispatch mappings and rejection of an invalid array index passed. Live simulator replay remains part of the preparation job.
+Entry point: `scripts/square_crossover.py`; array wrapper: `scripts/ice_square_crossover.sh`. Local validation in `checks/square_crossover.py` passed BC/learned checkpoint tensor checks, parity against the existing evaluator, fixed-weight covariance swaps, seeded sampling repeatability, rejection of a deliberately mismatched replay, continuation horizon/reward accounting, autoreset terminal observations, and empty-stratum handling. All 13 dispatch mappings and rejection of an invalid array index passed. Live simulator replay subsequently passed in preparation and all scientific continuations.
 
 Before submission, all 26 input checkpoint entries, the normalization, and the resolved template configuration were hash-verified on ICE. The v12 bundle's controlled policy, covariance helper, episode metrics, and transitive dependency constraints are byte-identical to v11. The BC and six iteration-zero checkpoints are included in the denoising probe; duplicate initial weights are checked against BC and are not counted as independent replications.
 
@@ -67,3 +67,39 @@ Persistent campaign root: `/storage/ice-shared/cs8803dml/yluo432-drl-dppo/square
 Task 0 uses BC. Tasks 1–4 use seed 0, tasks 5–8 seed 1, and tasks 9–12 seed 2. Within each seed: correlated checkpoint 10, correlated checkpoint 30, permuted checkpoint 10, permuted checkpoint 30. Each scientific receipt requires the exact preparation bank, manifest, and source-bundle hashes and verifies that actor weights remain unchanged through all sampler conditions.
 
 At the initial post-submission queue check, preparation was pending with reason `QOSGrpGRES`; the array was pending its preparation dependency. Slurm did not publish a start estimate. These are queue states, not experiment failures.
+
+## Completed results — December 4, 2026
+
+Preparation took 5m53s; individual array tasks took 17m09s–24m21s. All receipts passed source, manifest, bank, checkpoint-loading, replay, and frozen-weight checks. The analysis independently verified the 627 exported input files, reconstructed success/return/timing from rewards, and reproduced saved physical-dispersion and common-metric drift summaries. Numerical results and figures are in [the crossover artifacts](../checks/results/square-screen/crossover/); the analysis entry point is `scripts/analyze_square_crossover.py`.
+
+All 20 reference trajectories were unsuccessful before step 80. At step 200, 15 had not yet succeeded and five had already succeeded. The following acquisition comparisons average the 12 learned weight settings equally, retaining paired states and eight noise draws. BC is reported separately in the numerical artifact. Intervals use 10,000 bootstrap draws over the **20 reference reset trajectories**, jointly retaining all conditions and branch times. They condition on the saved actors and this reference-policy bank; they do not represent uncertainty over new training runs. The 12,480 continuations are not 12,480 independent starting states.
+
+| Sampler comparison at fixed weights | Step 80 success difference, pp (95% interval) | Step 200 success difference, pp (95% interval) |
+| --- | ---: | ---: |
+| Permuted minus natural correlation | +0.78 (−0.83, +2.50) | +0.07 (−0.56, +0.88) |
+| Stronger iid minus natural correlation | +1.04 (−0.57, +2.71) | +0.42 (−0.47, +1.45) |
+| Permuted minus stronger iid | −0.26 (−1.98, +1.35) | −0.35 (−1.39, +0.56) |
+
+Permuted versus natural noise also changes remaining return by only +1.30 / +0.05 and capped success time by −1.24 / −0.03 primitive steps at the two branch times; all corresponding paired intervals include zero. There is **no clear direct task-completion advantage from the permuted sampler on this bank**, including over the strength control. This constrains that explanation without proving sampler equivalence everywhere or ruling out different exploration histories during training.
+
+At fixed learned weights, permutation slightly increases mean full-sequence action roughness (about 0.9% / 1.7%) and reduces mean EEF dispersion 40 steps after branching (about 1.3% / 2.9%). These are descriptive aggregate differences; their ordering alone does not measure useful exploration. All learned conditions maintain final and last-five-chunk success in the five already-successful reference states. That small, saturated stratum cannot distinguish maintenance quality here.
+
+The common denoising probe gives a different picture from the original per-method PPO logs:
+
+| Training seed | Natural-trained: BC-to-checkpoint-30 drift | Permuted-trained: BC-to-checkpoint-30 drift |
+| --- | ---: | ---: |
+| 0 | 0.9493 | 1.1253 |
+| 1 | 0.9260 | 0.9794 |
+| 2 | 0.7576 | 0.9384 |
+
+These are mean `0.5 * ||(mu_checkpoint - mu_BC) / sigma||²` values on identical observations, noisy action inputs, and trainable denoising stages, using a common iid covariance metric. Permutation has **15.6% larger mean cumulative drift**, and its mean is larger in all three seeds. The increase is concentrated in later, not-yet-successful reference states; medians do not rise consistently. Adjacent checkpoint-20-to-30 drift is also not consistently larger. Thus this is a cumulative, state-dependent difference, not evidence of uniformly larger historical PPO steps or a marginal action-distribution KL.
+
+There is a second useful qualification: with a common sampler and starting state, the **permuted-trained final weights themselves** do not retain their original from-reset advantage. Averaging the three samplers, they score 2.71 points below natural-trained weights at step 80 (interval −5.76 to +0.28), and 2.04 points below at step 200 (−4.44 to approximately 0). This is a different conditional task: the bank was generated by the original DPPO reference. It suggests investigating how learned policies reach states, rather than treating permutation as a universally better continuation controller. It does not establish state visitation as the cause.
+
+![Frozen crossover task effects and common-metric drift](../checks/results/square-screen/crossover/crossover.png)
+
+## Next experiment selected by these results
+
+Prioritize **natural versus permuted training with an explicit conditional-KL budget**, all three existing training seeds and the same 2.16M interaction budget. Freeze the budget rule from existing update statistics before new training outcomes. Measure exact conditional KL under each policy's own covariance and a shared iid reference metric, actual update counts, and final task performance. Evaluate both from reset and on this unchanged continuation bank. This tests whether controlling update magnitude changes the relative result while retaining the covariance intervention; covariance-dependent gradient directions and exploration remain possible explanations.
+
+This is a proposed six-run training ablation, **not submitted** as part of the completed frozen experiment. The findings weaken direct sampler improvement and the claim that permutation simply stays closer to BC. They support testing optimization and learned state visitation next, without establishing either as causal. PPO ratio normalization remains the complementary fallback in [the research plan](RESEARCH_PLAN.md).

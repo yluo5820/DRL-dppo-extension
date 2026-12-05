@@ -12,7 +12,7 @@ Strong correlation increased frozen physical exploration but damaged frozen succ
 
 The paired Can audits and all three seeds of the five-arm Square study have completed. At 2.16M training interactions per run, mean final success is original DPPO 74.67%, controlled iid 72.33%, correlated 75.73%, permuted 77.40%, and stronger iid 75.67%. Correlation and stronger iid have nearly identical mean final success; correlation has lower mean learning-curve area and return. This provides no consistent temporal-correlation benefit despite substantial task headroom. Seed-2 file-quota failures were recovered with unchanged code and settings on the existing course shared storage. See the [research plan](docs/RESEARCH_PLAN.md) for findings and the [execution protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) for settings and job records.
 
-The [mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) finds lower early physical spread under permutation and no consistent explanation from average PPO update size. All saved short exploration probes have zero reward, so they do not establish useful exploration near task completion. The recommended [next experiment](docs/SQUARE_CROSSOVER_PROTOCOL.md) swaps covariance at fixed weights and common mid-episode states, with full continuations and shared-state denoising diagnostics.
+The [mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) finds lower early physical spread under permutation and no consistent explanation from average PPO update size. The subsequent [frozen crossover](docs/SQUARE_CROSSOVER_PROTOCOL.md#completed-results--december-4-2026) completed all 12,480 continuations on December 4. At fixed weights and common starting states, permuted noise changes acquisition success by only +0.78 / +0.07 percentage points at steps 80 / 200, with paired intervals including zero and no clear advantage over stronger iid. Permuted-trained final policies have 15.6% more mean cumulative drift from BC under a shared metric. The next proposed experiment compares natural/permuted training under an explicit conditional-KL budget; it has not been submitted.
 
 ![Can learning curves and conditional KL diagnostics](checks/results/controlled-analysis/learning-and-kl.png)
 
@@ -24,7 +24,7 @@ The [mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) finds lower early ph
 | [Can learning and KL analysis](docs/CAN_PILOT_ANALYSIS.md) | Evidence behind the current conclusions |
 | [Square and audit protocol](docs/SQUARE_AND_AUDIT_PROTOCOL.md) | Current experiment settings and measurements |
 | [Square mechanism analysis](docs/SQUARE_MECHANISM_ANALYSIS.md) | Three-seed exploration, behavior, covariance geometry, and PPO evidence |
-| [Covariance crossover protocol](docs/SQUARE_CROSSOVER_PROTOCOL.md) | Submitted frozen-policy experiment, checks, conditions, and job records |
+| [Covariance crossover protocol and results](docs/SQUARE_CROSSOVER_PROTOCOL.md) | Completed frozen-policy experiment, paired comparisons, drift analysis, and next test |
 | [Controlled Can protocol](docs/CONTROLLED_PILOT.md) | Completed four-arm pilot design |
 | [Research notes](docs/RESEARCH_NOTES.md) | Literature review, mathematical details, and earlier decisions |
 | [Environment notes](environment/README.md) | Dependency versions, simulator setup, and evaluation conventions |
