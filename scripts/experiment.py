@@ -38,7 +38,9 @@ def parse_args():
     parser.add_argument("--run-dir", type=Path)
     parser.add_argument("--override", action="append", default=[], metavar="KEY=VALUE")
     parser.add_argument("--dry-run", action="store_true", help="Resolve and print only; no files/downloads/launch")
-    parser.add_argument("--noise-arm", choices=["iid", "correlated", "permuted", "scaled"],
+    parser.add_argument("--wandb-entity", help="Enable W&B training metrics for this team (project from task config)")
+    parser.add_argument("--noise-arm", choices=["iid", "correlated", "permuted", "scaled", "matched-iid",
+                                               "fixed-late", "learned-shared", "learned-per-step"],
                         help="Use the covariance-aware controlled PPO implementation")
     parser.add_argument("--noise-scale", type=float, default=1., help="Fixed innovation scale for the calibrated scaled arm")
     parser.add_argument("--kl-budget", type=float, help="Actor update cap on mean exact conditional KL")
@@ -48,6 +50,8 @@ def parse_args():
     if args.task not in allowed[args.suite]:
         parser.error(f"Supported tasks for {args.suite}: {sorted(allowed[args.suite])}")
     stage = args.stage if args.mode == "prepare" else ("finetune" if args.mode == "smoke" else args.mode)
+    if args.wandb_entity and args.mode not in ("finetune", "smoke", "pretrain"):
+        parser.error("--wandb-entity applies to training runs")
     if stage == "eval" and (args.checkpoint is None or args.ft_denoising_steps is None):
         parser.error("eval requires --checkpoint and --ft-denoising-steps (use 0 for a BC checkpoint)")
     if args.noise_arm and stage != "finetune":
@@ -77,11 +81,13 @@ def config_for(args, stage):
     config_name = {"finetune": "ft_ppo_diffusion_mlp", "pretrain": "pre_diffusion_mlp", "eval": "eval_diffusion_mlp"}[stage]
     source = UPSTREAM / "cfg" / args.suite / stage / task_dir
     overrides = [f"seed={args.seed}"]
-    if stage != "eval":
+    if stage != "eval" and not getattr(args, "wandb_entity", None):
         overrides.append("wandb=null")
     overrides.extend(args.override)
     with initialize_config_dir(config_dir=str(source), version_base=None):
         cfg = compose(config_name=config_name, overrides=overrides)
+    if getattr(args, "wandb_entity", None):
+        cfg.wandb.entity = args.wandb_entity
     if args.checkpoint is not None:
         cfg.base_policy_path = str(args.checkpoint.expanduser().resolve())
     if args.ft_denoising_steps is not None:
@@ -117,6 +123,11 @@ def config_for(args, stage):
             cfg.model.noise_permuted = args.noise_arm == "permuted"
             cfg.model.noise_scale = args.noise_scale
             cfg.model.diagnostics_path = str(Path(cfg.logdir) / "update-diagnostics.jsonl")
+        if args.noise_arm in ("matched-iid", "fixed-late", "learned-shared", "learned-per-step"):
+            cfg._target_ = "experiments.learned_rho.LearnedRhoAgent"
+            cfg.model._target_ = "experiments.learned_rho.LearnedRhoDiffusion"
+            with open_dict(cfg.model):
+                cfg.model.rho_mode = args.noise_arm
     if getattr(args, "kl_budget", None) is not None:
         from omegaconf import open_dict
         cfg._target_ = "experiments.kl_budget_agent.KLBudgetAgent"

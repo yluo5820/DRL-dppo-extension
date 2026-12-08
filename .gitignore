@@ -8,6 +8,7 @@ data/
 log/
 logs/
 runs/
+wandb/
 slurm-*.out
 .DS_Store
 
@@ -23,6 +24,18 @@ slurm-*.out
 !/checks/results/frozen-summary/
 !/checks/results/square-screen/
 !/checks/results/README.md
+
+# Publish only the data and figures used by the learned-correlation report.
+!/checks/results/learned-rho-square/
+/checks/results/learned-rho-square/*
+!/checks/results/learned-rho-square/results.json
+!/checks/results/learned-rho-square/figures/
+/checks/results/learned-rho-square/figures/*
+!/checks/results/learned-rho-square/figures/method.png
+!/checks/results/learned-rho-square/figures/experiment-design.png
+!/checks/results/learned-rho-square/figures/performance.png
+!/checks/results/learned-rho-square/figures/learned-rho.png
+/output/square-seed0/
 
 # Checkpoints, archives, and credentials are not source artifacts.
 *.pt

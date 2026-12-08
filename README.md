@@ -46,6 +46,44 @@ python3 scripts/render_final_report.py --compact --source docs/BASELINE_SECTION.
 
 Running the renderer without arguments regenerates the expanded report.
 
+## Experimental per-step correlation
+
+The [independent report](docs/LEARNABLE_TEMPORAL_CORRELATION.md) compares four policies
+across three Square training seeds. The [PDF](output/pdf/dppo-learnable-temporal-correlation.pdf)
+includes the learning curves, final policy audits and learned correlations.
+
+`--noise-arm learned-per-step` learns one AR(1) correlation per fine-tuned DDPM timestep.
+Each coefficient starts at zero and uses `0.95 * tanh(raw_rho)`. Earlier frozen
+transitions use the controlled iid sampler. Sampling and scoring share the same
+AR(1) conditional Gaussians. The actor and correlations share an AdamW step and
+the existing PPO ratio `exp(joint_logratio / (horizon_steps * action_dim))`.
+The common low-noise evaluation sampler is used for comparing learned policies.
+The fixed-correlation results below and in the reports predate this variant.
+
+With the training environment active and task assets prepared, run the CPU checks:
+
+```bash
+source scripts/paths.sh
+python checks/learned_rho.py --task can
+python checks/learned_rho.py --task square
+bash scripts/run_experiment.sh smoke --task can --noise-arm learned-per-step --override device=cpu
+```
+
+Each training run records `rho_by_ddpm_t` in `update-diagnostics.jsonl`, ordered
+from timestep zero (the final denoising transition) upward. Checkpoints store the
+untransformed vector as `model["raw_rho"]`.
+
+Pass `--wandb-entity ENTITY` to enable logging to your W&B workspace. The runner uses
+the task's upstream W&B project by default; select another with
+`--override wandb.project=PROJECT`. The learned arm logs `rho/t0` through
+`rho/t9` alongside PPO metrics. Set `WANDB_MODE=offline` to test logging locally.
+
+For matched comparisons, `matched-iid` fixes rho at zero, `fixed-late` fixes
+it at 0.1 on the fine-tuned steps, and `learned-shared` fits one scalar across
+those steps. All three use the same sampler, likelihood and PPO ratio path as
+`learned-per-step` and use independent noise on earlier steps. The historical
+`correlated` arm applies its fixed correlation to every reverse step.
+
 ## Get the pinned source
 
 ```bash

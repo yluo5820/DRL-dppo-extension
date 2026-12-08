@@ -62,7 +62,7 @@ class CorrelatedPPODiffusion(PPODiffusion):
             mean, logvar, _ = self.p_mean_var(x, times, cond, use_base_policy=use_base_policy)
             std = logvar.mul(.5).exp().clamp(min=self.min_sampling_denoising_std) * self.noise_scale
             white = torch.randn_like(x)
-            x = mean + std * torch.einsum("ij,bjd->bid", self.noise_chol, white)
+            x = mean + std * self._sample_noise(white, t, use_base_policy)
             if return_chain and t <= self.ft_denoising_steps:
                 chain.append(x)
         return Sample(x, torch.stack(chain, dim=1) if return_chain else None)
@@ -73,7 +73,10 @@ class CorrelatedPPODiffusion(PPODiffusion):
         std = logvar.mul(.5).exp().clamp(min=self.min_sampling_denoising_std) * self.noise_scale
         return mean, std, eta
 
-    def _density_terms(self, value, mean, std):
+    def _sample_noise(self, white, t, use_base_policy):
+        return torch.einsum("ij,bjd->bid", self.noise_chol, white)
+
+    def _density_terms(self, value, mean, std, indices=None, use_base_policy=False):
         white = torch.linalg.solve_triangular(self.noise_chol, (value-mean)/std, upper=False)
         # Conditional innovation factors, not marginal coordinate densities.
         return -.5 * (white.square() + math.log(2*math.pi)) - std.log() - self.noise_chol.diag().log()[None, :, None]
@@ -98,12 +101,12 @@ class CorrelatedPPODiffusion(PPODiffusion):
     def get_logprobs_subsample(self, cond, chains_prev, chains_next, denoising_inds,
                               get_ent=False, use_base_policy=False):
         mean, std, eta = self._transition(cond, chains_prev, denoising_inds, use_base_policy)
-        terms = self._density_terms(chains_next, mean, std)
+        terms = self._density_terms(chains_next, mean, std, denoising_inds, use_base_policy)
         return (terms, eta) if get_ent else terms
 
     @torch.no_grad()
     def conditional_kl(self, cond, previous, indices, current_mean=None, std=None):
-        """Exact KL(old || current) at sampled old-chain states, fixed covariance."""
+        """Exact KL(old || current) at sampled old-chain states."""
         if self._old_actor_state is None:
             raise RuntimeError("Score rollout log probabilities before computing update KL")
         times = self.ft_denoising_steps - 1 - indices
@@ -118,15 +121,21 @@ class CorrelatedPPODiffusion(PPODiffusion):
                     + extract(self.ddpm_mu_coef2, times, previous.shape)*previous)
         if current_mean is None:
             current_mean, std, _ = self._transition(cond, previous, indices)
-        delta = torch.linalg.solve_triangular(self.noise_chol, (current_mean-old_mean)/std, upper=False)
+        return self._transition_kl((current_mean-old_mean)/std, indices)
+
+    def _transition_kl(self, standardized_delta, indices):
+        delta = torch.linalg.solve_triangular(self.noise_chol, standardized_delta, upper=False)
         return .5 * delta.square().sum(dim=(-1, -2))
+
+    def _entropy_loss(self, eta, std, indices):
+        return -eta.mean()
 
     def loss(self, obs, chains_prev, chains_next, denoising_inds, returns, oldvalues,
              advantages, oldlogprobs, use_bc_loss=False, reward_horizon=4):
         if use_bc_loss or reward_horizon != self.horizon_steps:
             raise ValueError("Pilot uses no BC regularizer and executes the entire action chunk")
         mean, std, eta = self._transition(obs, chains_prev, denoising_inds)
-        newlogprobs = self._density_terms(chains_next, mean, std)
+        newlogprobs = self._density_terms(chains_next, mean, std, denoising_inds)
         joint_logratio = (newlogprobs-oldlogprobs).sum(dim=(-1, -2))
         logratio = joint_logratio / (self.horizon_steps*self.action_dim)
         ratio = logratio.exp()
@@ -157,7 +166,11 @@ class CorrelatedPPODiffusion(PPODiffusion):
                 self._kl_sum.scatter_add_(0, denoising_inds, kl.double())
                 self._kl_count.scatter_add_(0, denoising_inds, torch.ones_like(kl, dtype=torch.float64))
             self._loss_calls += 1
-        return pg_loss, -eta.mean(), v_loss, clipfrac.item(), approx_kl.item(), ratio.mean().item(), 0, eta.mean().item()
+        return pg_loss, self._entropy_loss(eta, std, denoising_inds), v_loss, clipfrac.item(), approx_kl.item(), ratio.mean().item(), 0, eta.mean().item()
+
+    def _noise_metrics(self):
+        return {"noise_rho": self.noise_rho, "noise_scale": self.noise_scale,
+                "noise_permuted": self.noise_permuted}
 
     def step(self):
         if self.diagnostics_path:
@@ -167,8 +180,7 @@ class CorrelatedPPODiffusion(PPODiffusion):
                 row = {"iteration": self._iteration, "loss_calls": self._loss_calls,
                        "actor_parameter_l2_from_bc": float(drift),
                        "last_minibatch_actor_gradient_l2": float(grad.sqrt()) if torch.is_tensor(grad) else None,
-                       "noise_rho": self.noise_rho, "noise_scale": self.noise_scale,
-                       "noise_permuted": self.noise_permuted}
+                       **self._noise_metrics()}
                 if self._kl_bank:
                     endpoint = torch.cat([self.conditional_kl(cond,previous,indices) for cond,previous,indices in self._kl_bank])
                     row["end_update_conditional_kl"] = {

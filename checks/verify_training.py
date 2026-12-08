@@ -32,6 +32,20 @@ def main():
     assert count > 0 and changed > 0, "No verified actor update"
     result = {"status": "passed", "checkpoint": str(checkpoint), "finite_weights": True,
               "frozen_base_tensors": count, "changed_actor_tensors": changed, "iteration": args.iteration}
+    if cfg.model._target_ == "experiments.learned_rho.LearnedRhoDiffusion":
+        raw = trained["raw_rho"]
+        mode = cfg.model.get("rho_mode", "learned-per-step")
+        assert raw.shape == (cfg.ft_denoising_steps if mode == "learned-per-step" else 1,)
+        initial = torch.load(args.run / "checkpoint/state_0.pt", map_location="cpu", weights_only=True)
+        changed_rho = (raw != initial["model"]["raw_rho"]).count_nonzero().item()
+        rho = (0.95 * raw.tanh()).expand(cfg.ft_denoising_steps)
+        if mode in ("matched-iid", "fixed-late"):
+            assert changed_rho == 0
+            torch.testing.assert_close(rho, torch.full_like(rho, .1 if mode == "fixed-late" else 0.))
+        else:
+            assert changed_rho > 0, "Covariance parameters did not update"
+        result.update(changed_rho_steps=changed_rho if raw.numel() > 1 else int(bool(changed_rho)) * len(rho),
+                      rho_by_ddpm_t=rho.tolist())
     (args.run / "verification.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result))
 

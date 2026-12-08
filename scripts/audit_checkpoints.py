@@ -104,7 +104,7 @@ def main():
     source = p.add_mutually_exclusive_group(required=True)
     source.add_argument("--runs-root",type=Path)
     source.add_argument("--run-dir",type=Path)
-    p.add_argument("--arm",choices=ARMS+["upstream"])
+    p.add_argument("--arm",choices=ARMS+["upstream","matched-iid","fixed-late","learned-shared","learned-per-step"])
     p.add_argument("--task",choices=["can","square"],default="can")
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--iterations",type=int,nargs="+",default=[10,20,30])
