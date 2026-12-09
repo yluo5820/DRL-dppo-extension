@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One-step DPPO on Robomimic Square</title>
+  <style>
+    :root { color-scheme: light; --ink: #172638; --muted: #495a6b; --rule: #d5dfe6; --accent: #0b5f58; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f3f6f7; color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 48rem; margin: clamp(0rem, 5vw, 4rem) auto; padding: clamp(1.25rem, 5vw, 3rem); background: white; }
+    h1, h2 { line-height: 1.15; letter-spacing: -.025em; }
+    h1 { margin: 0 0 .75rem; font-size: clamp(1.9rem, 5vw, 2.8rem); }
+    h2 { margin: 0 0 .75rem; font-size: 1.2rem; }
+    p { margin: .6rem 0 0; }
+    header p { font-size: 1.12rem; }
+    section { margin-top: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: .45rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; }
+    th:first-child { padding-left: 0; }
+    td, thead th:not(:first-child) { text-align: right; }
+    tbody th { font-weight: 500; }
+    td:last-child, a { color: var(--accent); }
+    small, footer { color: var(--muted); }
+    footer { margin-top: 1.5rem; font-size: .9rem; }
+    footer a { display: inline-block; margin-right: .85rem; }
+    @media print {
+      body { background: white; }
+      main { margin: 0; padding: 0; }
+      section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>One-step DPPO on Robomimic Square</h1>
+      <p>The distilled policy generated action chunks <strong>115× faster</strong> and solved <strong>75.0%</strong> of episodes on each of two paired test sets.</p>
+    </header>
+
+    <section aria-labelledby="results">
+      <h2 id="results">Results</h2>
+      <table aria-label="Square success rates and policy inference latency">
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">DPPO</th><th scope="col">One-step</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Development set (500 episodes)</th><td>69.4%</td><td>75.0%</td></tr>
+          <tr><th scope="row">Fresh test set (500 episodes)</th><td>74.2%</td><td>75.0%</td></tr>
+          <tr><th scope="row">Median time per action chunk</th><td>7.80 ms</td><td>0.068 ms</td></tr>
+        </tbody>
+      </table>
+      <p><small>Latency measures policy inference at batch size one on the same RTX PRO 6000 GPU.</small></p>
+    </section>
+
+    <section aria-labelledby="recipe">
+      <h2 id="recipe">What changed</h2>
+      <p><strong>Original DPPO.</strong> We fine-tuned the released Square checkpoint with PPO for 2.16M simulator steps and froze it as the teacher. It uses 20 denoising steps to generate four actions, with the last 10 fine-tuned.</p>
+      <p><strong>One-step student.</strong> A similarly sized network takes the same robot state and a noise sample and produces all four actions in one pass. It matches 16 student chunks to 16 teacher chunks per state using a two-way nearest-neighbor loss (Chamfer loss). Rollouts become increasingly student-led so the teacher can label states the student actually visits. Later rounds scale the action dimensions in the loss, and the final round keeps states through first success.</p>
+    </section>
+
+    <section aria-labelledby="comparison">
+      <h2 id="comparison">What the comparison shows</h2>
+      <p>Both policies used the same starts, observation inputs, normalization, action timing, episode limit, and success rule. The student collected about 416,000 extra simulator steps for distillation and used only teacher-generated action labels. This is a matched deployment comparison with different training budgets.</p>
+      <p>On the fresh set, the gain was 0.8 percentage points, with a paired 95% interval of −4.0 to +5.6 points. A success-rate improvement remains uncertain given this interval and the single trained teacher–student pair.</p>
+    </section>
+
+    <footer>
+      <a href="https://arxiv.org/html/2603.09415v1">From Flow to One Step</a>
+      <a href="../scripts/train_square_teacher.sh">Teacher recipe</a>
+      <a href="../scripts/distill_square.py">Distillation code</a>
+      <a href="../scripts/audit_checkpoints.py">Paired evaluator</a>
+    </footer>
+  </main>
+</body>
+</html>
