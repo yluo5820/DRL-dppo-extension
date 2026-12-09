@@ -140,6 +140,22 @@ Controlled experiments use `scripts/controlled_campaign.py prepare` followed by 
 
 This project reproduces **fine-tuning from published checkpoints**. Reproducing BC pretraining is separate: the released Can pretraining schedule and the checkpoint selected by its fine-tuning config need reconciliation first.
 
+## Square one-step distillation
+
+With the Robomimic environment active and the pinned upstream checkout in place:
+
+```bash
+source scripts/paths.sh
+bash scripts/train_square_teacher.sh "$DPPO_LOG_DIR/square-teacher"
+python scripts/distill_square.py --teacher "$DPPO_LOG_DIR/square-teacher/checkpoint/state_30.pt" \
+  --output "$DPPO_LOG_DIR/square-one-step"
+```
+
+The student matches sets of 16 teacher action chunks with bidirectional Chamfer loss, following
+[From Flow to One Step](https://arxiv.org/abs/2603.09415). It generates one four-action chunk per
+forward pass. The output contains the student weights, paired episode results, and `summary.json`
+with success and batch-one inference latency for both policies.
+
 ## Repository contents
 
 `scripts/` contains launchers, calibration, evaluation, and analysis. `experiments/` contains the covariance-aware policy and evaluation adapters. `checks/` contains focused mathematical/model checks and compact results. The original policy uses a normalized PPO surrogate; the controlled arms retain that normalization and use matching Gaussian sampling/scoring.
