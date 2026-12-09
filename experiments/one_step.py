@@ -5,14 +5,14 @@ from torch import nn
 
 
 class SquareStudent(nn.Module):
-    def __init__(self):
+    def __init__(self, width=256):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Linear(23 + 28, 256),
+            nn.Linear(23 + 28, width),
             nn.Mish(),
-            nn.Linear(256, 256),
+            nn.Linear(width, width),
             nn.Mish(),
-            nn.Linear(256, 28),
+            nn.Linear(width, 28),
             nn.Tanh(),
         )
 
