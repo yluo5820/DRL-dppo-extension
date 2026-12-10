@@ -1,0 +1,101 @@
+{
+  "noise_source": "6b1acd50a786b1711b8e1e8d/data/paper_results.json",
+  "noise_source_sha256": "7c41612c52f0e94a29e08d3985db139bd215ada54e4d0bede6a71d0b5f8d4409",
+  "noise_rows": [
+    {
+      "label": "Original DPPO",
+      "seed_success_percent": [
+        75.6,
+        74.0,
+        74.4
+      ],
+      "mean_percent": 74.66666666666667,
+      "sample_sd_percent": 0.832666399786449
+    },
+    {
+      "label": "Natural correlation",
+      "seed_success_percent": [
+        74.6,
+        74.4,
+        78.2
+      ],
+      "mean_percent": 75.73333333333333,
+      "sample_sd_percent": 2.138535324312727
+    },
+    {
+      "label": "Permuted correlation",
+      "seed_success_percent": [
+        77.4,
+        78.60000000000001,
+        76.2
+      ],
+      "mean_percent": 77.39999999999999,
+      "sample_sd_percent": 1.2000000000000028
+    },
+    {
+      "label": "Stronger iid",
+      "seed_success_percent": [
+        73.2,
+        79.60000000000001,
+        74.2
+      ],
+      "mean_percent": 75.66666666666667,
+      "sample_sd_percent": 3.4428670223134317
+    },
+    {
+      "label": "Matched iid",
+      "seed_success_percent": [
+        71.39999999999999,
+        76.2,
+        76.6
+      ],
+      "mean_percent": 74.73333333333333,
+      "sample_sd_percent": 2.893671255228098
+    },
+    {
+      "label": "Fixed correlation",
+      "seed_success_percent": [
+        75.4,
+        78.60000000000001,
+        79.0
+      ],
+      "mean_percent": 77.66666666666667,
+      "sample_sd_percent": 1.9731531449264978
+    },
+    {
+      "label": "Learned shared",
+      "seed_success_percent": [
+        77.8,
+        71.8,
+        67.4
+      ],
+      "mean_percent": 72.33333333333333,
+      "sample_sd_percent": 5.2204725201205004
+    },
+    {
+      "label": "Learned per step",
+      "seed_success_percent": [
+        80.0,
+        78.4,
+        74.4
+      ],
+      "mean_percent": 77.60000000000001,
+      "sample_sd_percent": 2.884441020371189
+    }
+  ],
+  "distillation_source": "docs/ONE_STEP_DPPO.html at git revision b097f42de3f6ec916969a30c52ead4bc5d83b110; extracted in Overleaf SOURCE_NOTES.md",
+  "distillation": {
+    "fresh_success_teacher_percent": 74.2,
+    "fresh_success_student_percent": 75.0,
+    "median_teacher_ms": 7.8,
+    "median_student_ms": 0.068,
+    "latency_ratio": 114.70588235294116,
+    "trained_pairs": 1,
+    "fresh_paired_episodes": 500,
+    "extra_collection_interactions": 424000,
+    "reported_paired_success_difference_95ci_pp": [
+      -4.0,
+      5.6
+    ]
+  }
+}

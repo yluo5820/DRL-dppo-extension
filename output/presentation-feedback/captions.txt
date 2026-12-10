@@ -1,0 +1,10 @@
+noise-study-success.svg / .png
+Final Square success after 2.16M training interactions. Diamonds and horizontal bars show the three-seed mean and sample standard deviation; hollow circles show individual seeds. Each trained policy was audited on 500 matched episodes with the common upstream low-noise evaluation sampler. The two blocks are separate studies with different covariance placement and likelihood paths. The all-stage stronger-iid arm matches frozen-BC physical dispersion, not necessarily exploration throughout learning. The late-stage study lacks a physically strength-matched iid arm. Do not pool controls or rank cross-block differences as causal schedule effects.
+
+distillation-success-and-latency.svg / .png
+The final one-step student and its separate DPPO teacher achieved 75.0% and 74.2% success on 500 fresh paired episodes. The reported paired difference interval is [-4.0,+5.6] percentage points, so the result does not establish improvement or equivalence. Median batch-one GPU policy-call latency was 0.068 versus 7.80 ms (approximately 115 times faster), measured on the same RTX PRO 6000 with on-device input, ten warm-ups, and 100 CUDA-synchronized calls. This excludes simulator and observation-transfer time. One trained pair; distillation adds 416k training-collection plus 8k validation-collection interactions. The teacher uses 20 denoising stages but 30 denoiser forwards in the released implementation. Numbers are transcribed from the teammate's report at b097f42 and have not been independently recalculated from raw episode or timing records.
+
+Provenance
+Noise chart: 6b1acd50a786b1711b8e1e8d/data/paper_results.json (source hashes inside JSON). If the separate Overleaf checkout is unavailable, the generator uses committed chart-data.json and retains its original source path and SHA-256 hash.
+Distillation: docs/ONE_STEP_DPPO.html on frank/dppo-one-step at b097f42de3f6ec916969a30c52ead4bc5d83b110; integration provenance in 6b1acd50a786b1711b8e1e8d/SOURCE_NOTES.md.
+Regenerate with python3 scripts/presentation_feedback_figures.py (NumPy and Matplotlib required).

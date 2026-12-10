@@ -24,6 +24,7 @@ The [actor-update analysis](docs/KL_BUDGET_PROTOCOL.md#actor-update-analysis--de
 
 | Document | Purpose |
 | --- | --- |
+| [Presentation revision guide](docs/PRESENTATION_REVISION_PLAN.md) | Feedback ownership, slide-by-slide visual changes, replacement speaker notes, reviewer Q&A, and two proposed project slides with chart assets |
 | [Combined project report](output/pdf/dppo-combined-project-report.pdf) / [LaTeX project](https://www.overleaf.com/project/6b1acd50a786b1711b8e1e8d) | Four-page course report with all three directions, references, comparison boundaries, and discussion |
 | [Correlated-noise section](docs/CORRELATED_NOISE_SECTION.md) / [PDF](output/pdf/dppo-correlated-noise-section.pdf) | One-page contribution for the group report: controls, primary figure, KL table, and conclusions |
 | [Baseline section](docs/BASELINE_SECTION.md) / [PDF](output/pdf/dppo-baseline-section.pdf) | Separate one-page baseline draft for teammates to revise and extend |
