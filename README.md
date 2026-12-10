@@ -2,7 +2,7 @@
 
 A course project reproducing [Diffusion Policy Policy Optimization](https://arxiv.org/abs/2409.00588) and testing whether temporal structure in diffusion noise makes exploration more useful for reinforcement learning.
 
-**Combined project paper:** [four-page technical report](output/pdf/dppo-combined-project-report.pdf), integrating the baseline, fixed temporal-noise study, learned per-stage correlation, and one-step distillation. The editable LaTeX/BibTeX project is maintained separately in [Overleaf](https://www.overleaf.com/project/6b1acd50a786b1711b8e1e8d). The synthesis uses main revision `f0baa68` and the one-step branch at [`b097f42`](https://github.com/yluo5820/DRL-dppo-extension/tree/b097f42); those experiments retain separate controls and budgets.
+**Combined project report:** [four-page report](output/pdf/dppo-combined-project-report.pdf), integrating the baseline, fixed temporal-noise study, learned per-stage correlation, and one-step distillation. It uses a single-column layout organized around background, modifications, experimental setup, results, and discussion. The editable LaTeX/BibTeX project is maintained separately in [Overleaf](https://www.overleaf.com/project/6b1acd50a786b1711b8e1e8d). The synthesis uses main revision `f0baa68` and the one-step branch at [`b097f42`](https://github.com/yluo5820/DRL-dppo-extension/tree/b097f42); those experiments retain separate controls and budgets.
 
 **For the group report, start with the one-page [correlated-noise section](docs/CORRELATED_NOISE_SECTION.md) ([PDF](output/pdf/dppo-correlated-noise-section.pdf)) and the separate one-page [baseline section](docs/BASELINE_SECTION.md) ([PDF](output/pdf/dppo-baseline-section.pdf)).** Both are working sections for integration; teammates can extend the baseline independently. The [expanded report](docs/FINAL_REPORT.md) ([seven-page PDF](output/pdf/dppo-correlated-noise-final-report.pdf)) preserves the detailed evidence. The scoped correlated-noise investigation is complete. The [research plan](docs/RESEARCH_PLAN.md) retains its goals, stopping criteria, and independent future directions for teammates.
 
@@ -24,7 +24,7 @@ The [actor-update analysis](docs/KL_BUDGET_PROTOCOL.md#actor-update-analysis--de
 
 | Document | Purpose |
 | --- | --- |
-| [Combined project paper](output/pdf/dppo-combined-project-report.pdf) / [LaTeX project](https://www.overleaf.com/project/6b1acd50a786b1711b8e1e8d) | Four-page conference-style draft with all three directions, references, comparison boundaries, and discussion |
+| [Combined project report](output/pdf/dppo-combined-project-report.pdf) / [LaTeX project](https://www.overleaf.com/project/6b1acd50a786b1711b8e1e8d) | Four-page course report with all three directions, references, comparison boundaries, and discussion |
 | [Correlated-noise section](docs/CORRELATED_NOISE_SECTION.md) / [PDF](output/pdf/dppo-correlated-noise-section.pdf) | One-page contribution for the group report: controls, primary figure, KL table, and conclusions |
 | [Baseline section](docs/BASELINE_SECTION.md) / [PDF](output/pdf/dppo-baseline-section.pdf) | Separate one-page baseline draft for teammates to revise and extend |
 | [Expanded report](docs/FINAL_REPORT.md) / [PDF](output/pdf/dppo-correlated-noise-final-report.pdf) | Detailed findings, mechanism analysis, supported conclusions, and limits |
