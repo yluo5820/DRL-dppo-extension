@@ -48,3 +48,6 @@ slurm-*.out
 
 # Local PDF source downloads and rendering intermediates.
 /tmp/
+
+# Independently versioned Overleaf paper checkout; do not add as an embedded repo.
+/6b1acd50a786b1711b8e1e8d/
